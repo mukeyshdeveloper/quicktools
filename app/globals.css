@@ -207,8 +207,28 @@ body {
     @apply space-y-6 overflow-visible;
   }
 
+  .qr-mode-toggle {
+    @apply grid grid-cols-2 gap-2 rounded-2xl border border-border bg-card p-1.5;
+  }
+
+  .qr-mode-btn {
+    @apply flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-muted transition hover:text-text;
+  }
+
+  .qr-mode-btn.active {
+    @apply bg-brand text-white shadow-sm hover:text-white;
+  }
+
   .qr-workspace {
     @apply grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start;
+  }
+
+  .barcode-format-grid {
+    @apply sm:grid-cols-2 lg:grid-cols-2;
+  }
+
+  .barcode-preview-box {
+    @apply aspect-auto min-h-[160px] py-8;
   }
 
   .qr-control-stack {

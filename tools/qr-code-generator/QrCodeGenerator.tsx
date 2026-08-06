@@ -3,13 +3,27 @@
 import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'qrcode';
+import JsBarcode from 'jsbarcode';
 import ResetButton from '@/components/ui/ResetButton';
 import {
+  barcodeFormats,
   buildQrPayload,
+  defaultBarcodeForm,
+  defaultBarcodeStyle,
   defaultQrContent,
   defaultQrStyle,
+  getBarcodeFileName,
+  getBarcodeFormatInfo,
+  getBarcodeValueError,
   getQrFileName,
   getQrPayloadError,
+  normalizeBarcodeValue,
+  type BarcodeForm,
+  type BarcodeFormat,
+  type BarcodeStyleOptions,
+  type BarcodeTextAlign,
+  type BarcodeTextPosition,
+  type GeneratorMode,
   type QrContentForm,
   type QrContentType,
   type QrErrorCorrectionLevel,
@@ -17,7 +31,7 @@ import {
   type WifiEncryption,
 } from './utils';
 
-type QrStatus = 'idle' | 'ready' | 'error';
+type PreviewStatus = 'idle' | 'ready' | 'error';
 
 interface ContentTypeOption {
   description: string;
@@ -120,23 +134,37 @@ function downloadFile(content: string, filename: string, mimeType: string): void
 }
 
 export default function QrCodeGenerator(): React.ReactElement {
+  const [mode, setMode] = useState<GeneratorMode>('qr');
   const [form, setForm] = useState<QrContentForm>(defaultQrContent);
   const [style, setStyle] = useState<QrStyleOptions>(defaultQrStyle);
+  const [barcodeForm, setBarcodeForm] = useState<BarcodeForm>(defaultBarcodeForm);
+  const [barcodeStyle, setBarcodeStyle] =
+    useState<BarcodeStyleOptions>(defaultBarcodeStyle);
   const [pngDataUrl, setPngDataUrl] = useState<string>('');
   const [svgMarkup, setSvgMarkup] = useState<string>('');
-  const [status, setStatus] = useState<QrStatus>('idle');
-  const [message, setMessage] = useState<string>('Your QR code is ready.');
+  const [status, setStatus] = useState<PreviewStatus>('idle');
+  const [message, setMessage] = useState<string>('Your code is ready.');
   const [copyMessage, setCopyMessage] = useState<string>('Copy PNG');
 
   const payload: string = useMemo(() => buildQrPayload(form), [form]);
   const payloadError: string | null = useMemo(() => getQrPayloadError(form), [form]);
+  const barcodeValue: string = useMemo(
+    () => normalizeBarcodeValue(barcodeForm.format, barcodeForm.value),
+    [barcodeForm],
+  );
+  const barcodeError: string | null = useMemo(
+    () => getBarcodeValueError(barcodeForm),
+    [barcodeForm],
+  );
   const selectedType: ContentTypeOption =
     contentTypes.find((item: ContentTypeOption) => item.value === form.type) ??
     defaultContentType;
-  const contrastRatio: number = getContrastRatio(
-    style.foregroundColor,
-    style.backgroundColor,
-  );
+  const selectedBarcodeFormat = getBarcodeFormatInfo(barcodeForm.format);
+  const activeForeground: string =
+    mode === 'qr' ? style.foregroundColor : barcodeStyle.lineColor;
+  const activeBackground: string =
+    mode === 'qr' ? style.backgroundColor : barcodeStyle.backgroundColor;
+  const contrastRatio: number = getContrastRatio(activeForeground, activeBackground);
   const scanQualityLabel: string =
     contrastRatio >= 7 ? 'Excellent' : contrastRatio >= 4.5 ? 'Good' : 'Low';
   const scanQualityClass: string =
@@ -192,16 +220,82 @@ export default function QrCodeGenerator(): React.ReactElement {
         setPngDataUrl('');
         setSvgMarkup('');
         setStatus('error');
-        setMessage('This QR code is too complex. Try less content or lower error correction.');
+        setMessage(
+          'This QR code is too complex. Try less content or lower error correction.',
+        );
       }
     }
 
-    renderQrCode();
+    function renderBarcode(): void {
+      if (barcodeError) {
+        setPngDataUrl('');
+        setSvgMarkup('');
+        setStatus('idle');
+        setMessage(barcodeError);
+        return;
+      }
+
+      try {
+        const options = {
+          format: barcodeForm.format,
+          width: barcodeStyle.width,
+          height: barcodeStyle.height,
+          margin: barcodeStyle.margin,
+          displayValue: barcodeStyle.displayValue,
+          fontSize: barcodeStyle.fontSize,
+          textAlign: barcodeStyle.textAlign,
+          textPosition: barcodeStyle.textPosition,
+          lineColor: barcodeStyle.lineColor,
+          background: barcodeStyle.backgroundColor,
+        };
+
+        const canvas: HTMLCanvasElement = document.createElement('canvas');
+        JsBarcode(canvas, barcodeValue, options);
+
+        const svg: SVGSVGElement = document.createElementNS(
+          'http://www.w3.org/2000/svg',
+          'svg',
+        );
+        JsBarcode(svg, barcodeValue, options);
+
+        if (!isActive) return;
+
+        setPngDataUrl(canvas.toDataURL('image/png'));
+        setSvgMarkup(new XMLSerializer().serializeToString(svg));
+        setStatus('ready');
+        setMessage('Your barcode is ready.');
+        setCopyMessage('Copy PNG');
+      } catch {
+        if (!isActive) return;
+
+        setPngDataUrl('');
+        setSvgMarkup('');
+        setStatus('error');
+        setMessage(
+          'Could not generate this barcode. Check the value matches the selected format.',
+        );
+      }
+    }
+
+    if (mode === 'qr') {
+      void renderQrCode();
+    } else {
+      renderBarcode();
+    }
 
     return () => {
       isActive = false;
     };
-  }, [payload, payloadError, style]);
+  }, [
+    mode,
+    payload,
+    payloadError,
+    style,
+    barcodeForm.format,
+    barcodeValue,
+    barcodeError,
+    barcodeStyle,
+  ]);
 
   function updateForm<Value extends keyof QrContentForm>(
     key: Value,
@@ -218,6 +312,26 @@ export default function QrCodeGenerator(): React.ReactElement {
     value: QrStyleOptions[Value],
   ): void {
     setStyle((currentStyle: QrStyleOptions) => ({
+      ...currentStyle,
+      [key]: value,
+    }));
+  }
+
+  function updateBarcodeForm<Value extends keyof BarcodeForm>(
+    key: Value,
+    value: BarcodeForm[Value],
+  ): void {
+    setBarcodeForm((currentForm: BarcodeForm) => ({
+      ...currentForm,
+      [key]: value,
+    }));
+  }
+
+  function updateBarcodeStyle<Value extends keyof BarcodeStyleOptions>(
+    key: Value,
+    value: BarcodeStyleOptions[Value],
+  ): void {
+    setBarcodeStyle((currentStyle: BarcodeStyleOptions) => ({
       ...currentStyle,
       [key]: value,
     }));
@@ -246,199 +360,509 @@ export default function QrCodeGenerator(): React.ReactElement {
   function handleReset(): void {
     setForm(defaultQrContent);
     setStyle(defaultQrStyle);
+    setBarcodeForm(defaultBarcodeForm);
+    setBarcodeStyle(defaultBarcodeStyle);
   }
+
+  function handleDownloadPng(): void {
+    if (!pngDataUrl) return;
+    const filename: string =
+      mode === 'qr'
+        ? getQrFileName(form, 'png')
+        : getBarcodeFileName(barcodeForm, 'png');
+    downloadFile(pngDataUrl, filename, 'image/png');
+  }
+
+  function handleDownloadSvg(): void {
+    if (!svgMarkup) return;
+    const filename: string =
+      mode === 'qr'
+        ? getQrFileName(form, 'svg')
+        : getBarcodeFileName(barcodeForm, 'svg');
+    downloadFile(svgMarkup, filename, 'image/svg+xml');
+  }
+
+  const previewBadge: string =
+    mode === 'qr' ? selectedType.label : selectedBarcodeFormat.label;
+  const previewMeta: string =
+    mode === 'qr' ? `${style.size}px` : `${barcodeStyle.height}px high`;
+  const readyLabel: string =
+    mode === 'qr' ? 'Scannable QR generated' : 'Scannable barcode generated';
+  const waitingLabel: string =
+    mode === 'qr' ? 'Waiting for valid content' : 'Waiting for a valid barcode value';
+  const encodedLabel: string = mode === 'qr' ? 'Encoded Payload' : 'Barcode Value';
+  const encodedValue: string =
+    mode === 'qr' ? payload || 'No payload yet' : barcodeValue || 'No value yet';
 
   return (
     <div className="tool-panel qr-panel">
       <div className="mb-5">
-        <span className="tool-pill">Custom QR code studio</span>
+        <span className="tool-pill">QR &amp; barcode studio</span>
         <h2 className="mt-4 text-lg font-semibold tracking-tight text-text">
-          Create a QR Code
+          Create a QR Code or Barcode
         </h2>
         <p className="mt-1 text-sm leading-6 text-muted">
-          Pick the content type, tune the design, and download a clean QR code.
+          Switch modes, choose a format, customize the design, and download PNG or SVG.
         </p>
+      </div>
+
+      <div className="qr-mode-toggle" role="tablist" aria-label="Generator mode">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'qr'}
+          className={`qr-mode-btn ${mode === 'qr' ? 'active' : ''}`}
+          onClick={() => setMode('qr')}
+        >
+          <span aria-hidden="true">▦</span>
+          QR Code
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'barcode'}
+          className={`qr-mode-btn ${mode === 'barcode' ? 'active' : ''}`}
+          onClick={() => setMode('barcode')}
+        >
+          <span aria-hidden="true">▥</span>
+          Barcode
+        </button>
       </div>
 
       <div className="qr-workspace">
         <div className="qr-control-stack">
-          <section className="qr-section">
-            <div className="qr-section-heading">
-              <span>1</span>
-              <div>
-                <h3>Choose QR Type</h3>
-                <p>Start with what the scanner should do.</p>
-              </div>
-            </div>
-            <div className="qr-type-grid">
-              {contentTypes.map((item: ContentTypeOption) => (
-                <button
-                  key={item.value}
-                  className={`qr-type-btn ${form.type === item.value ? 'active' : ''}`}
-                  type="button"
-                  onClick={() => updateForm('type', item.value)}
-                >
-                  <span className="qr-type-icon">{item.icon}</span>
-                  <span>
-                    <span className="block">{item.label}</span>
-                    <span className="qr-type-description">{item.description}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <section className="qr-section">
-            <div className="qr-section-heading">
-              <span>2</span>
-              <div>
-                <h3>Add Details</h3>
-                <p>{selectedType.description} with a QR code.</p>
-              </div>
-            </div>
-            {renderContentFields(form, updateForm)}
-          </section>
-
-          <section className="qr-section">
-            <div className="qr-section-heading">
-              <span>3</span>
-              <div>
-                <h3>Tune Design</h3>
-                <p>Keep contrast high for reliable scanning.</p>
-              </div>
-            </div>
-            <div className="qr-options-grid">
-              <div>
-                <label className="tool-label" htmlFor="qr-size">
-                  Size
-                </label>
-                <input
-                  id="qr-size"
-                  className="password-slider"
-                  max="640"
-                  min="160"
-                  step="20"
-                  type="range"
-                  value={style.size}
-                  onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-                    updateStyle('size', Number(event.target.value))
-                  }
-                />
-                <p className="mt-1 text-xs text-muted">{style.size}px</p>
-              </div>
-
-              <div>
-                <label className="tool-label" htmlFor="qr-margin">
-                  Quiet Zone
-                </label>
-                <input
-                  id="qr-margin"
-                  className="password-slider"
-                  max="8"
-                  min="0"
-                  type="range"
-                  value={style.margin}
-                  onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-                    updateStyle('margin', Number(event.target.value))
-                  }
-                />
-                <p className="mt-1 text-xs text-muted">{style.margin} modules</p>
-              </div>
-
-              <div>
-                <label className="tool-label" htmlFor="qr-error">
-                  Error Correction
-                </label>
-                <select
-                  id="qr-error"
-                  className="tool-input"
-                  value={style.errorCorrectionLevel}
-                  onChange={(event: React.ChangeEvent<HTMLSelectElement>) =>
-                    updateStyle(
-                      'errorCorrectionLevel',
-                      event.target.value as QrErrorCorrectionLevel,
-                    )
-                  }
-                >
-                  <option value="L">Low - 7%</option>
-                  <option value="M">Medium - 15%</option>
-                  <option value="Q">Quartile - 25%</option>
-                  <option value="H">High - 30%</option>
-                </select>
-              </div>
-
-              <div>
-                <div className="grid grid-cols-2 gap-3">
+          {mode === 'qr' ? (
+            <>
+              <section className="qr-section">
+                <div className="qr-section-heading">
+                  <span>1</span>
                   <div>
-                    <label className="tool-label" htmlFor="qr-foreground">
-                      Foreground
-                    </label>
-                    <input
-                      id="qr-foreground"
-                      className="color-input"
-                      type="color"
-                      value={style.foregroundColor}
-                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-                        updateStyle('foregroundColor', event.target.value)
-                      }
-                    />
-                  </div>
-                  <div>
-                    <label className="tool-label" htmlFor="qr-background">
-                      Background
-                    </label>
-                    <input
-                      id="qr-background"
-                      className="color-input"
-                      type="color"
-                      value={style.backgroundColor}
-                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-                        updateStyle('backgroundColor', event.target.value)
-                      }
-                    />
+                    <h3>Choose QR Type</h3>
+                    <p>Start with what the scanner should do.</p>
                   </div>
                 </div>
-                <p className={`scan-quality ${scanQualityClass}`}>
-                  Scan contrast: {scanQualityLabel}
-                </p>
-              </div>
-            </div>
-          </section>
+                <div className="qr-type-grid">
+                  {contentTypes.map((item: ContentTypeOption) => (
+                    <button
+                      key={item.value}
+                      className={`qr-type-btn ${form.type === item.value ? 'active' : ''}`}
+                      type="button"
+                      onClick={() => updateForm('type', item.value)}
+                    >
+                      <span className="qr-type-icon">{item.icon}</span>
+                      <span>
+                        <span className="block">{item.label}</span>
+                        <span className="qr-type-description">{item.description}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              <section className="qr-section">
+                <div className="qr-section-heading">
+                  <span>2</span>
+                  <div>
+                    <h3>Add Details</h3>
+                    <p>{selectedType.description} with a QR code.</p>
+                  </div>
+                </div>
+                {renderContentFields(form, updateForm)}
+              </section>
+
+              <section className="qr-section">
+                <div className="qr-section-heading">
+                  <span>3</span>
+                  <div>
+                    <h3>Tune Design</h3>
+                    <p>Keep contrast high for reliable scanning.</p>
+                  </div>
+                </div>
+                <div className="qr-options-grid">
+                  <div>
+                    <label className="tool-label" htmlFor="qr-size">
+                      Size
+                    </label>
+                    <input
+                      id="qr-size"
+                      className="password-slider"
+                      max="640"
+                      min="160"
+                      step="20"
+                      type="range"
+                      value={style.size}
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        updateStyle('size', Number(event.target.value))
+                      }
+                    />
+                    <p className="mt-1 text-xs text-muted">{style.size}px</p>
+                  </div>
+
+                  <div>
+                    <label className="tool-label" htmlFor="qr-margin">
+                      Quiet Zone
+                    </label>
+                    <input
+                      id="qr-margin"
+                      className="password-slider"
+                      max="8"
+                      min="0"
+                      type="range"
+                      value={style.margin}
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        updateStyle('margin', Number(event.target.value))
+                      }
+                    />
+                    <p className="mt-1 text-xs text-muted">{style.margin} modules</p>
+                  </div>
+
+                  <div>
+                    <label className="tool-label" htmlFor="qr-error">
+                      Error Correction
+                    </label>
+                    <select
+                      id="qr-error"
+                      className="tool-input"
+                      value={style.errorCorrectionLevel}
+                      onChange={(event: React.ChangeEvent<HTMLSelectElement>) =>
+                        updateStyle(
+                          'errorCorrectionLevel',
+                          event.target.value as QrErrorCorrectionLevel,
+                        )
+                      }
+                    >
+                      <option value="L">Low - 7%</option>
+                      <option value="M">Medium - 15%</option>
+                      <option value="Q">Quartile - 25%</option>
+                      <option value="H">High - 30%</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="tool-label" htmlFor="qr-foreground">
+                          Foreground
+                        </label>
+                        <input
+                          id="qr-foreground"
+                          className="color-input"
+                          type="color"
+                          value={style.foregroundColor}
+                          onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                            updateStyle('foregroundColor', event.target.value)
+                          }
+                        />
+                      </div>
+                      <div>
+                        <label className="tool-label" htmlFor="qr-background">
+                          Background
+                        </label>
+                        <input
+                          id="qr-background"
+                          className="color-input"
+                          type="color"
+                          value={style.backgroundColor}
+                          onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                            updateStyle('backgroundColor', event.target.value)
+                          }
+                        />
+                      </div>
+                    </div>
+                    <p className={`scan-quality ${scanQualityClass}`}>
+                      Scan contrast: {scanQualityLabel}
+                    </p>
+                  </div>
+                </div>
+              </section>
+            </>
+          ) : (
+            <>
+              <section className="qr-section">
+                <div className="qr-section-heading">
+                  <span>1</span>
+                  <div>
+                    <h3>Choose Barcode Format</h3>
+                    <p>Pick the symbology your scanner or printer expects.</p>
+                  </div>
+                </div>
+                <div className="qr-type-grid barcode-format-grid">
+                  {barcodeFormats.map((item) => (
+                    <button
+                      key={item.value}
+                      className={`qr-type-btn ${
+                        barcodeForm.format === item.value ? 'active' : ''
+                      }`}
+                      type="button"
+                      onClick={() =>
+                        updateBarcodeForm('format', item.value as BarcodeFormat)
+                      }
+                    >
+                      <span className="qr-type-icon">▥</span>
+                      <span>
+                        <span className="block">{item.label}</span>
+                        <span className="qr-type-description">{item.description}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              <section className="qr-section">
+                <div className="qr-section-heading">
+                  <span>2</span>
+                  <div>
+                    <h3>Enter Value</h3>
+                    <p>{selectedBarcodeFormat.hint}</p>
+                  </div>
+                </div>
+                <div>
+                  <label className="tool-label" htmlFor="barcode-value">
+                    {selectedBarcodeFormat.label} Value
+                  </label>
+                  <input
+                    id="barcode-value"
+                    className="tool-input font-mono"
+                    value={barcodeForm.value}
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                      updateBarcodeForm('value', event.target.value)
+                    }
+                    placeholder={selectedBarcodeFormat.placeholder}
+                    spellCheck={false}
+                    autoComplete="off"
+                  />
+                  {barcodeError && (
+                    <p role="alert" className="mt-2 text-sm text-red-500">
+                      {barcodeError}
+                    </p>
+                  )}
+                </div>
+              </section>
+
+              <section className="qr-section">
+                <div className="qr-section-heading">
+                  <span>3</span>
+                  <div>
+                    <h3>Tune Design</h3>
+                    <p>Adjust bar thickness, height, colors, and human-readable text.</p>
+                  </div>
+                </div>
+                <div className="qr-options-grid">
+                  <div>
+                    <label className="tool-label" htmlFor="barcode-width">
+                      Bar Width
+                    </label>
+                    <input
+                      id="barcode-width"
+                      className="password-slider"
+                      max="5"
+                      min="1"
+                      step="0.5"
+                      type="range"
+                      value={barcodeStyle.width}
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        updateBarcodeStyle('width', Number(event.target.value))
+                      }
+                    />
+                    <p className="mt-1 text-xs text-muted">{barcodeStyle.width}px</p>
+                  </div>
+
+                  <div>
+                    <label className="tool-label" htmlFor="barcode-height">
+                      Height
+                    </label>
+                    <input
+                      id="barcode-height"
+                      className="password-slider"
+                      max="200"
+                      min="40"
+                      step="5"
+                      type="range"
+                      value={barcodeStyle.height}
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        updateBarcodeStyle('height', Number(event.target.value))
+                      }
+                    />
+                    <p className="mt-1 text-xs text-muted">{barcodeStyle.height}px</p>
+                  </div>
+
+                  <div>
+                    <label className="tool-label" htmlFor="barcode-margin">
+                      Margin
+                    </label>
+                    <input
+                      id="barcode-margin"
+                      className="password-slider"
+                      max="40"
+                      min="0"
+                      step="2"
+                      type="range"
+                      value={barcodeStyle.margin}
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        updateBarcodeStyle('margin', Number(event.target.value))
+                      }
+                    />
+                    <p className="mt-1 text-xs text-muted">{barcodeStyle.margin}px</p>
+                  </div>
+
+                  <div>
+                    <label className="tool-label" htmlFor="barcode-font-size">
+                      Text Size
+                    </label>
+                    <input
+                      id="barcode-font-size"
+                      className="password-slider"
+                      max="28"
+                      min="10"
+                      step="1"
+                      type="range"
+                      value={barcodeStyle.fontSize}
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        updateBarcodeStyle('fontSize', Number(event.target.value))
+                      }
+                      disabled={!barcodeStyle.displayValue}
+                    />
+                    <p className="mt-1 text-xs text-muted">{barcodeStyle.fontSize}px</p>
+                  </div>
+
+                  <div>
+                    <label className="tool-label" htmlFor="barcode-text-align">
+                      Text Align
+                    </label>
+                    <select
+                      id="barcode-text-align"
+                      className="tool-input"
+                      value={barcodeStyle.textAlign}
+                      disabled={!barcodeStyle.displayValue}
+                      onChange={(event: React.ChangeEvent<HTMLSelectElement>) =>
+                        updateBarcodeStyle(
+                          'textAlign',
+                          event.target.value as BarcodeTextAlign,
+                        )
+                      }
+                    >
+                      <option value="left">Left</option>
+                      <option value="center">Center</option>
+                      <option value="right">Right</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="tool-label" htmlFor="barcode-text-position">
+                      Text Position
+                    </label>
+                    <select
+                      id="barcode-text-position"
+                      className="tool-input"
+                      value={barcodeStyle.textPosition}
+                      disabled={!barcodeStyle.displayValue}
+                      onChange={(event: React.ChangeEvent<HTMLSelectElement>) =>
+                        updateBarcodeStyle(
+                          'textPosition',
+                          event.target.value as BarcodeTextPosition,
+                        )
+                      }
+                    >
+                      <option value="bottom">Below bars</option>
+                      <option value="top">Above bars</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="tool-label" htmlFor="barcode-line-color">
+                          Bar Color
+                        </label>
+                        <input
+                          id="barcode-line-color"
+                          className="color-input"
+                          type="color"
+                          value={barcodeStyle.lineColor}
+                          onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                            updateBarcodeStyle('lineColor', event.target.value)
+                          }
+                        />
+                      </div>
+                      <div>
+                        <label className="tool-label" htmlFor="barcode-bg-color">
+                          Background
+                        </label>
+                        <input
+                          id="barcode-bg-color"
+                          className="color-input"
+                          type="color"
+                          value={barcodeStyle.backgroundColor}
+                          onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                            updateBarcodeStyle('backgroundColor', event.target.value)
+                          }
+                        />
+                      </div>
+                    </div>
+                    <p className={`scan-quality ${scanQualityClass}`}>
+                      Scan contrast: {scanQualityLabel}
+                    </p>
+                  </div>
+
+                  <label className="password-toggle" htmlFor="barcode-display-value">
+                    <span>
+                      <span className="block text-sm font-semibold text-text">
+                        Show human-readable text
+                      </span>
+                      <span className="mt-0.5 block text-xs leading-5 text-muted">
+                        Print the value under or above the bars.
+                      </span>
+                    </span>
+                    <input
+                      id="barcode-display-value"
+                      checked={barcodeStyle.displayValue}
+                      type="checkbox"
+                      onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                        updateBarcodeStyle('displayValue', event.target.checked)
+                      }
+                    />
+                  </label>
+                </div>
+              </section>
+            </>
+          )}
 
           <section className="result-panel">
-            <p className="result-label">Encoded Payload</p>
+            <p className="result-label">{encodedLabel}</p>
             <p className="break-all font-mono text-sm leading-6 text-text">
-              {payload || 'No payload yet'}
+              {encodedValue}
             </p>
           </section>
         </div>
 
         <aside className="qr-preview-panel">
           <div className="qr-preview-header">
-            <span className="qr-preview-badge">{selectedType.label}</span>
-            <span>{style.size}px</span>
+            <span className="qr-preview-badge">{previewBadge}</span>
+            <span>{previewMeta}</span>
           </div>
-          <div className="qr-preview-box">
+          <div
+            className={`qr-preview-box ${mode === 'barcode' ? 'barcode-preview-box' : ''}`}
+          >
             {pngDataUrl ? (
               <Image
-                alt="Generated QR code preview"
-                height={style.size}
+                alt={
+                  mode === 'qr'
+                    ? 'Generated QR code preview'
+                    : 'Generated barcode preview'
+                }
+                height={mode === 'qr' ? style.size : barcodeStyle.height + 60}
                 src={pngDataUrl}
                 unoptimized
-                width={style.size}
+                width={mode === 'qr' ? style.size : Math.max(style.size, 320)}
               />
             ) : (
-              <p className="px-4 text-center text-sm leading-6 text-muted">
-                {message}
-              </p>
+              <p className="px-4 text-center text-sm leading-6 text-muted">{message}</p>
             )}
           </div>
           <div>
             <p className="result-label">Preview Status</p>
             <p className="text-lg font-semibold text-text">
-              {status === 'ready'
-                ? 'Scannable QR generated'
-                : 'Waiting for valid content'}
+              {status === 'ready' ? readyLabel : waitingLabel}
             </p>
             <p className="mt-2 text-sm leading-6 text-muted">{message}</p>
           </div>
@@ -447,9 +871,7 @@ export default function QrCodeGenerator(): React.ReactElement {
               className="btn-primary"
               disabled={!pngDataUrl}
               type="button"
-              onClick={() =>
-                downloadFile(pngDataUrl, getQrFileName(form, 'png'), 'image/png')
-              }
+              onClick={handleDownloadPng}
             >
               Download PNG
             </button>
@@ -457,9 +879,7 @@ export default function QrCodeGenerator(): React.ReactElement {
               className="btn-secondary"
               disabled={!svgMarkup}
               type="button"
-              onClick={() =>
-                downloadFile(svgMarkup, getQrFileName(form, 'svg'), 'image/svg+xml')
-              }
+              onClick={handleDownloadSvg}
             >
               Download SVG
             </button>
@@ -474,8 +894,9 @@ export default function QrCodeGenerator(): React.ReactElement {
             <ResetButton onClick={handleReset} />
           </div>
           <div className="qr-quick-tip">
-            Test before printing. Dark foreground on a light background scans
-            fastest.
+            {mode === 'qr'
+              ? 'Test before printing. Dark foreground on a light background scans fastest.'
+              : 'Use high contrast and enough quiet zone (margin) so scanners read bars cleanly.'}
           </div>
         </aside>
       </div>

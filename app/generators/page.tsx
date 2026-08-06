@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const generatorTools = [
   { href: '/password-generator', name: 'Password Generator', desc: 'Create strong, secure passwords with custom length and symbols.' },
-  { href: '/qr-code-generator', name: 'QR Code Generator', desc: 'Generate QR codes for URLs, Wi-Fi, vCard, SMS and more.' },
+  { href: '/qr-code-generator', name: 'QR Code & Barcode Generator', desc: 'Create QR codes and barcodes (CODE128, EAN-13, UPC, and more) with PNG/SVG download.' },
   { href: '/uuid-generator', name: 'UUID Generator', desc: 'Generate secure bulk UUID v4 and v7 identifiers instantly.' },
   { href: '/images-to-pdf', name: 'Images to PDF', desc: 'Merge photos into PDF with multi-column layouts, per-image rotation, title pages, captions, quality control & more.' },
   { href: '/favicon-generator', name: 'Favicon Generator', desc: 'Convert images to multi-size .ico favicons for websites.' },
