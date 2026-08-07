@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'base64-image-optimizer',
   name: 'Base64 Image Optimizer',
-  title: 'Base64 Image Optimizer – Compress & Resize Base64 Images | QuickUtils',
+  title: 'Base64 Image Optimizer – Compress & Resize Base64 Images',
   description:
-    'Paste or upload a base64 image and instantly get a smaller, optimized version. Control quality, max dimensions, and output format. Perfect for web developers who embed images in CSS, JSON, or HTML.',
+    'Paste or upload a base64 image and get a smaller, optimized version. Control quality, dimensions and output format. Free, private and instant.',
   category: 'developer',
   icon: '🖼️',
   color: 'teal',

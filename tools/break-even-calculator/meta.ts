@@ -3,8 +3,8 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'break-even-calculator',
   name: 'Break-Even Analysis Calculator',
-  title: 'Break-Even Calculator – Find Your Break-Even Point Fast | QuickUtils',
-  description: 'Calculate break-even point in units and revenue. Input fixed costs, price per unit, and variable costs. See contribution margin, margin of safety, and target profit scenarios. 100% private browser tool.',
+  title: 'Break-Even Calculator – Find Your Break-Even Point Fast',
+  description: 'Calculate your break-even point in units and revenue. Enter fixed costs, price and variable costs to see contribution margin and margin of safety.',
   category: 'business',
   icon: '📊',
   color: 'emerald',

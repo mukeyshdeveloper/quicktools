@@ -3,8 +3,8 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'profit-margin-calculator',
   name: 'Profit Margin & Markup Calculator',
-  title: 'Profit Margin & Markup Calculator – Advanced Pricing Tool | QuickUtils',
-  description: 'Calculate gross profit margin, markup percentage, and reverse engineer pricing. Supports target margin pricing, multiple scenarios, and clear explanations for business owners and freelancers.',
+  title: 'Profit Margin & Markup Calculator – Advanced Pricing Tool',
+  description: 'Calculate gross profit margin, markup percentage and target margin pricing. Compare scenarios with clear explanations for owners and freelancers.',
   category: 'business',
   icon: '💰',
   color: 'blue',

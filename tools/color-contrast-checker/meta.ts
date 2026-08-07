@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'color-contrast-checker',
   name: 'Color Contrast Checker',
-  title: 'Color Contrast Checker – WCAG AA/AAA Compliance Tool | QuickUtils',
+  title: 'Color Contrast Checker – WCAG AA/AAA Compliance Tool',
   description:
-    'Instantly check color contrast ratios against WCAG 2.1 AA and AAA standards. Live preview, multiple input formats, color blindness simulation, and suggestions for accessible color pairs. Essential for designers and developers.',
+    'Check color contrast ratios against WCAG 2.1 AA and AAA. Live preview, color blindness simulation and suggestions for accessible color pairs.',
   category: 'developer',
   icon: '🎨',
   color: 'violet',

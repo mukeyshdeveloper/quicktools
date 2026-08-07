@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'image-converter',
   name: 'Image to WebP / AVIF Converter',
-  title: 'Image to WebP/AVIF Converter – Bulk Format + Resize (Private)',
+  title: 'Image to WebP/AVIF Converter – Bulk Convert & Resize',
   description:
-    'Convert images to WebP and AVIF (plus JPEG/PNG). Resize in bulk, control quality, and download everything. Zero uploads — all processing happens in your browser.',
+    'Convert images to WebP and AVIF, plus JPEG and PNG. Resize in bulk and control quality. Zero uploads, all processing happens in your browser.',
   category: 'generator',
   icon: '🔄',
   color: 'blue',

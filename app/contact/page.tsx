@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Mail, MessageCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | QuickUtils',
+  title: 'Contact Us',
   description: 'Get in touch with the QuickUtils team for support, feedback, or feature requests.',
   alternates: { canonical: '/contact' },
 };

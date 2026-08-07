@@ -4,7 +4,7 @@ import { generateWebPageSchema } from '@/lib/schema';
 import { absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Free Text Tools – Word Counter, Diff Checker, JSON & Markdown Utilities',
+  title: { absolute: 'Free Text Tools – Word Counter, Diff Checker & JSON Tools' },
   description:
     'Powerful free text utilities. Word counter, diff checker, JSON formatter, Markdown previewer and more. All tools work offline and privately.',
   alternates: { canonical: '/text-tools' },

@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'images-to-pdf',
   name: 'Images to PDF Generator',
-  title: 'Images to PDF Generator – Merge Photos into Professional PDF | QuickUtils',
+  title: 'Images to PDF Generator – Merge Photos into Professional PDF',
   description:
-    'Combine any number of images into a clean printable PDF. Multi-column layouts, per-image rotation, title pages, filename captions, quality control, custom page sizes & more. 100% private — nothing uploads.',
+    'Combine images into a clean printable PDF. Multi-column layouts, rotation, title pages, captions and custom page sizes. Nothing is uploaded.',
   category: 'generator',
   icon: '📄',
   color: 'sky',

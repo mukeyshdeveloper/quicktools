@@ -3,7 +3,7 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'license-generator',
   name: 'License Generator',
-  title: 'Open Source License Generator – MIT, Apache, GPL & More | QuickUtils',
+  title: 'Open Source License Generator – MIT, Apache, GPL & More',
   description: 'Generate standard open source licenses (MIT, Apache 2.0, GPL-3.0, BSD, ISC, Unlicense) with your details filled in. Copy or download ready-to-use LICENSE files.',
   category: 'developer',
   icon: '📜',

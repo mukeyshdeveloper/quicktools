@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'sql-formatter-minifier',
   name: 'SQL Formatter & Minifier',
-  title: 'SQL Formatter & Minifier – Beautify and Compress SQL Instantly | QuickUtils',
+  title: 'SQL Formatter & Minifier – Beautify and Compress SQL',
   description:
-    'Format ugly SQL into beautiful, readable code or minify it for production. Supports common dialects with smart keyword casing, indentation, and comment stripping. Essential for DBAs, developers, and code reviews.',
+    'Format ugly SQL into readable code or minify it for production. Smart keyword casing, indentation and comment stripping for DBAs and developers.',
   category: 'developer',
   icon: '🗄️',
   color: 'emerald',

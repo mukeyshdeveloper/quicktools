@@ -3,8 +3,8 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'pregnancy-week-tracker',
   name: 'Pregnancy Week-by-Week Tracker',
-  title: 'Pregnancy Week Tracker – Milestones, Symptoms & Tips | QuickUtils',
-  description: 'Track your pregnancy week by week. Enter your due date or last period and see current week, trimester, baby development milestones, common symptoms, and self-care tips.',
+  title: 'Pregnancy Week Tracker – Milestones, Symptoms & Tips',
+  description: 'Track your pregnancy week by week. Enter your due date or last period to see your trimester, baby development milestones, symptoms and care tips.',
   category: 'health',
   icon: '🤰',
   color: 'pink',

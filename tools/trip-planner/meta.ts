@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'trip-planner',
   name: 'Advanced Trip Planner',
-  title: 'Trip Planner – Itinerary, Expenses, Smart Bill Splitter & Share | QuickUtils',
+  title: 'Trip Planner – Itinerary, Expenses & Bill Splitting',
   description:
-    'Best-in-class free trip planner. Plan itineraries, log every expense with custom splits, auto-calculate who owes whom, and generate shareable summaries for friends. Covers solo, couple, group, multi-city trips.',
+    'Free trip planner. Build itineraries, log expenses with custom splits, auto-calculate who owes whom and share summaries with friends.',
   category: 'business',
   icon: '✈️',
   color: 'blue',

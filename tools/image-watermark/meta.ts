@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'image-watermark',
   name: 'Image Watermark Tool',
-  title: 'Image Watermark Tool – Add Text & Logo Watermarks | QuickUtils',
+  title: 'Image Watermark Tool – Add Text & Logo Watermarks',
   description:
-    'Add professional text and logo watermarks to your images. Control position, opacity, rotation, size, and color. Works on single images or entire batches. 100% private and offline.',
+    'Add text and logo watermarks to your images. Control position, opacity, rotation, size and color. Works on single images or whole batches.',
   category: 'generator',
   icon: '💧',
   color: 'rose',

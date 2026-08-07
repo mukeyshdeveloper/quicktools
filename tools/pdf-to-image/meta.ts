@@ -3,7 +3,7 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'pdf-to-image',
   name: 'PDF & Word to Image',
-  title: 'PDF & Word to Image Converter – Extract Pages as Images | QuickUtils',
+  title: 'PDF & Word to Image Converter – Extract Pages as Images',
   description: 'Convert PDF and Word (.docx) files to high-quality PNG or JPG images directly in your browser. Fast, secure, and 100% offline-capable.',
   category: 'developer',
   icon: '🖼️',

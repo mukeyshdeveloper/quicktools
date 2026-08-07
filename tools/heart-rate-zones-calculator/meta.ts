@@ -5,7 +5,7 @@ export const meta: ToolMeta = {
   name: 'Heart Rate Zones Calculator',
   title: 'Heart Rate Zones Calculator – 5 Training Zones for Cardio',
   description:
-    'Calculate your 5 personalized heart rate training zones using maximum heart rate or the more accurate Karvonen (heart rate reserve) method. Optimize fat burn, endurance, and VO2max workouts.',
+    'Calculate your 5 heart rate training zones using max heart rate or the Karvonen method. Optimize fat burn, endurance and VO2 max workouts.',
   category: 'health',
   icon: '❤️',
   color: 'red',

@@ -5,7 +5,7 @@ export const meta: ToolMeta = {
   name: 'Body Fat Percentage Calculator',
   title: 'Body Fat Calculator – US Navy & YMCA Formulas (Free)',
   description:
-    'Calculate body fat percentage using the US Navy circumference method and YMCA formula. Accurate tape-measure estimates with fat mass, lean mass, and category. Private and free.',
+    'Calculate body fat percentage with the US Navy and YMCA formulas. Get fat mass, lean mass and your category from simple tape measurements.',
   category: 'health',
   icon: '📏',
   color: 'rose',

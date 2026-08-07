@@ -3,8 +3,8 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'sleep-debt-calculator',
   name: 'Sleep Debt Calculator',
-  title: 'Sleep Debt Calculator – Track & Recover Your Sleep | QuickUtils',
-  description: 'Calculate how much sleep you owe your body. Log your recent nights, see your cumulative sleep debt, and get a realistic recovery plan. Improve energy and health.',
+  title: 'Sleep Debt Calculator – Track & Recover Your Sleep',
+  description: 'Calculate how much sleep you owe your body. Log recent nights, see cumulative sleep debt and get a realistic recovery plan for better energy.',
   category: 'health',
   icon: '🌙',
   color: 'indigo',

@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'meeting-cost-calculator',
   name: 'Meeting Cost Calculator',
-  title: 'Meeting Cost Calculator – Real Cost of Team Meetings (INR) | QuickUtils',
+  title: 'Meeting Cost Calculator – Real Cost of Team Meetings (INR)',
   description:
-    'Calculate the true cost of meetings in real time. Enter attendees, salaries or hourly rates, and duration to see total cost, cost per minute, and yearly projections.',
+    'Calculate the true cost of meetings in real time. Enter attendees, salaries and duration to see total cost, cost per minute and yearly projections.',
   category: 'calculator',
   icon: '💰',
   color: 'amber',

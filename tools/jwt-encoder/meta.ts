@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'jwt-encoder',
   name: 'JWT Encoder',
-  title: 'JWT Encoder – Create & Sign JSON Web Tokens | QuickUtils',
+  title: 'JWT Encoder – Create & Sign JSON Web Tokens',
   description:
-    'Create valid JWTs instantly. Edit header and payload as JSON, choose algorithm (HS256, HS384, HS512), enter secret, and generate a properly signed token. Live preview and validation included. All done locally in your browser.',
+    'Create valid JWTs instantly. Edit header and payload, choose HS256, HS384 or HS512, enter your secret and generate a signed token locally.',
   category: 'developer',
   icon: '🔑',
   color: 'emerald',

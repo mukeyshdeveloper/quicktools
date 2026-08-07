@@ -5,7 +5,7 @@ export const meta: ToolMeta = {
   name: 'TDEE & Macro Calculator',
   title: 'TDEE Calculator – Daily Calories & Macro Split (Free)',
   description:
-    'Free TDEE calculator. Find your Total Daily Energy Expenditure and get personalized protein, carbs, and fat recommendations for weight loss, maintenance, or muscle gain.',
+    'Free TDEE calculator. Find your Total Daily Energy Expenditure with protein, carb and fat targets for weight loss, maintenance or muscle gain.',
   category: 'health',
   icon: '🔥',
   color: 'red',

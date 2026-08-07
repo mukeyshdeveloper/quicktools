@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'hash-generator',
   name: 'Hash Generator',
-  title: 'Hash Generator – MD5, SHA-1, SHA-256, SHA-512 & More | QuickUtils',
+  title: 'Hash Generator – MD5, SHA-1, SHA-256, SHA-512 & More',
   description:
-    'Generate cryptographic hashes instantly in your browser. Supports MD5, SHA-1, SHA-256, SHA-512. Hash text or files with one click. All processing happens locally — nothing is uploaded.',
+    'Generate MD5, SHA-1, SHA-256 and SHA-512 hashes instantly. Hash text or files in one click. All processing is local, nothing is ever uploaded.',
   category: 'developer',
   icon: '🔐',
   color: 'amber',

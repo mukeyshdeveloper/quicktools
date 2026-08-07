@@ -7,7 +7,7 @@ import FAQSection from '@/components/ui/FAQSection';
 import { absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: meta.title,
+  title: { absolute: meta.title },
   description: meta.description,
   keywords: meta.keywords,
   alternates: { canonical: meta.canonical },

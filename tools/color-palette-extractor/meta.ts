@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'color-palette-extractor',
   name: 'Color Palette Extractor',
-  title: 'Color Palette from Image or URL – Extract HEX, RGB & More | QuickUtils',
+  title: 'Color Palette from Image or URL – Extract HEX, RGB & More',
   description:
-    'Extract beautiful dominant color palettes from any image or public image URL. Get HEX, RGB, percentages, CSS variables, and exports. 100% private in your browser.',
+    'Extract dominant color palettes from any image or image URL. Get HEX, RGB, percentages, CSS variables and exports. 100% private in your browser.',
   category: 'generator',
   icon: '🎨',
   color: 'pink',

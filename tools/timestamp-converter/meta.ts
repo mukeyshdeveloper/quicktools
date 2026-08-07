@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'timestamp-converter',
   name: 'Timestamp Converter',
-  title: 'Timestamp Converter – Unix, ISO, Human & Multiple Timezones | QuickUtils',
+  title: 'Timestamp Converter – Unix, ISO, Human & Multiple Timezones',
   description:
-    'Convert between Unix timestamps, ISO 8601, human readable dates, and any timezone instantly. Supports milliseconds, relative time, and batch conversion. The ultimate time tool for developers and ops.',
+    'Convert between Unix timestamps, ISO 8601, human dates and any timezone. Supports milliseconds, relative time and batch conversion for developers.',
   category: 'developer',
   icon: '🕒',
   color: 'red',

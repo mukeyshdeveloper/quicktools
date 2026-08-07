@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'daily-water-intake-calculator',
   name: 'Daily Water Intake Calculator',
-  title: 'Daily Water Intake Calculator – How Much Water Should You Drink?',
+  title: 'Daily Water Intake Calculator – How Much to Drink',
   description:
-    'Calculate your personalized daily water needs based on body weight, activity, exercise, and climate. Includes a built-in daily intake tracker with progress, logging, and optional in-tab reminders.',
+    'Calculate your daily water needs from body weight, activity, exercise and climate. Includes a built-in intake tracker with logging and reminders.',
   category: 'health',
   icon: '💧',
   color: 'sky',

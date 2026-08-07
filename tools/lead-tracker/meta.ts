@@ -3,7 +3,7 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'lead-tracker',
   name: 'Simple CRM / Lead Tracker',
-  title: 'Lead Tracker – Simple CRM for Small Business | QuickUtils',
+  title: 'Lead Tracker – Simple CRM for Small Business',
   description: 'Track leads, update stages, add notes and values. See pipeline totals and conversion stats. Fully private with local browser storage. No accounts or cloud sync.',
   category: 'business',
   icon: '📋',

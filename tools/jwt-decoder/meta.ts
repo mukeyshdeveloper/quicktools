@@ -5,7 +5,7 @@ export const meta: ToolMeta = {
   name: 'JWT Decoder',
   title: 'JWT Decoder – Decode & Inspect JSON Web Tokens Instantly',
   description:
-    'Free JWT decoder. Paste a token to instantly see the header, payload, expiry, issued time, and all claims. Runs 100% in your browser — nothing is logged or sent anywhere.',
+    'Free JWT decoder. Paste a token to see the header, payload, expiry, issued time and all claims. Runs locally, nothing is logged or sent anywhere.',
   category: 'developer',
   icon: '🔑',
   color: 'rose',

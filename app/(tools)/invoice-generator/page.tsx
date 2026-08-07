@@ -6,7 +6,7 @@ import AdBanner from '@/components/layout/AdBanner'
 import { generateToolSchema } from '@/lib/schema'
 
 export const metadata: Metadata = {
-  title: meta.title,
+  title: { absolute: meta.title },
   description: meta.description,
   keywords: meta.keywords,
   alternates: { canonical: meta.canonical },
@@ -33,6 +33,13 @@ export default function InvoiceGeneratorPage() {
       />
 
       <main className="mx-auto max-w-[1400px] px-4 py-10 print:py-0 print:px-0 bg-slate-50 dark:bg-gray-950 print:bg-white min-h-screen">
+        <div className="max-w-4xl mx-auto print:hidden">
+          <h1 className="mb-2 text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+            Invoice Generator
+          </h1>
+          <p className="mb-8 text-gray-500 dark:text-gray-400">{meta.description}</p>
+        </div>
+
         <AdBanner slot={process.env.NEXT_PUBLIC_AD_SLOT_TOP!} className="mb-8 print:hidden max-w-4xl mx-auto" />
 
         <InvoiceGenerator />

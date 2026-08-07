@@ -5,7 +5,7 @@ export const meta: ToolMeta = {
   name: 'Salary Slip Generator',
   title: 'Salary Slip Generator – Free Payslip Maker (India)',
   description:
-    'Generate professional salary slips online for free. Add earnings, deductions, PF, TDS, and HRA. Download or print a fully formatted payslip instantly — no sign-up needed.',
+    'Generate professional salary slips free. Add earnings, deductions, PF, TDS and HRA, then download or print a formatted payslip. No sign-up needed.',
   category: 'business',
   icon: '🧾',
   color: 'violet',

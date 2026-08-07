@@ -5,7 +5,7 @@ export const meta: ToolMeta = {
   name: 'HRA Exemption Calculator',
   title: 'HRA Exemption Calculator – Calculate Tax-Free HRA Amount',
   description:
-    'Free HRA Exemption Calculator as per Section 10(13A). Instantly calculate how much of your House Rent Allowance is tax-free based on salary, rent paid, and city type (Metro/Non-Metro).',
+    'Free HRA exemption calculator as per Section 10(13A). Calculate how much House Rent Allowance is tax-free from your salary, rent and city type.',
   category: 'calculator',
   icon: '🏠',
   color: 'blue',

@@ -5,7 +5,7 @@ export const meta: ToolMeta = {
   name: 'VO2 Max Estimator',
   title: 'VO2 Max Calculator – Estimate Aerobic Fitness & VO2max',
   description:
-    'Estimate your VO2 max using the Rockport 1-mile walk test or a quick non-exercise questionnaire. See your cardio fitness rating compared to age and gender norms. Free and private.',
+    'Estimate VO2 max with the Rockport 1-mile walk test or a quick questionnaire. See your cardio fitness rating against age and gender norms.',
   category: 'health',
   icon: '🏃',
   color: 'indigo',

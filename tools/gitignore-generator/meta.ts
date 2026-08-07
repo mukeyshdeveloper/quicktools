@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'gitignore-generator',
   name: 'Git Ignore Generator',
-  title: 'Git Ignore Generator – Curated .gitignore by Language & Framework | QuickUtils',
+  title: 'Git Ignore Generator – .gitignore by Language & Framework',
   description:
-    'Generate perfect .gitignore files for any stack. 30+ templates for Node, Next.js, Python, Java, Go, mobile, OS, IDEs and more. Add custom rules and download instantly. Keep your repos clean.',
+    'Generate .gitignore files for any stack. 30+ templates for Node, Next.js, Python, Java, Go, mobile, OS and IDEs. Add custom rules and download.',
   category: 'developer',
   icon: '📁',
   color: 'amber',

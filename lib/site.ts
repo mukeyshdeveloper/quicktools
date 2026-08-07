@@ -12,7 +12,7 @@ export const SITE_TAGLINE = 'Free Online Tools for Everyday Tasks';
  */
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
-  'https://quickutils.com';
+  'https://thequickutils.com';
 
 /**
  * Default OG image (1200x630). 

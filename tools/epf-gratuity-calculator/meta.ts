@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'epf-gratuity-calculator',
   name: 'EPF & Gratuity Calculator',
-  title: 'EPF & Gratuity Calculator – Calculate EPF Maturity + Gratuity Amount',
+  title: 'EPF & Gratuity Calculator – Maturity + Gratuity Amount',
   description:
-    'Free EPF & Gratuity Calculator for India. Accurately project your EPF corpus at retirement and calculate gratuity amount. Includes salary growth, current EPF balance, and latest interest rates.',
+    'Free EPF and gratuity calculator for India. Project your EPF corpus at retirement and calculate your gratuity amount with the latest rates.',
   category: 'calculator',
   icon: '🏦',
   color: 'emerald',

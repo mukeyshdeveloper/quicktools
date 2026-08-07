@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'mockup-generator',
   name: 'Simple Mockup Generator',
-  title: 'Mockup Generator – Phone & Laptop Product Mockups | QuickUtils',
+  title: 'Mockup Generator – Phone & Laptop Product Mockups',
   description:
-    'Turn any screenshot or photo into beautiful phone and laptop mockups instantly. Choose device, color, and export high-quality PNGs. Perfect for landing pages, portfolios, and presentations — all in your browser.',
+    'Turn any screenshot into phone and laptop mockups instantly. Choose device and color, then export high-quality PNGs for portfolios and landing pages.',
   category: 'generator',
   icon: '💻',
   color: 'indigo',

@@ -4,7 +4,7 @@ import { generateWebPageSchema } from '@/lib/schema';
 import { SITE_NAME, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Free Health & Fitness Calculators – BMI, TDEE, Pregnancy, Sleep & More',
+  title: { absolute: 'Free Health Calculators – BMI, TDEE, Pregnancy & Sleep' },
   description:
     'Free health calculators including BMI, TDEE, pregnancy due date, sleep cycle, and period tracker. Private and accurate tools for better health decisions.',
   alternates: { canonical: '/health-calculators' },

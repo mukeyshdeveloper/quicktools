@@ -3,8 +3,8 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'quotation-generator',
   name: 'Quotation / Estimate Generator',
-  title: 'Quotation & Estimate Generator – Professional Quotes Online | QuickUtils',
-  description: 'Create clean, professional quotations and estimates. Add line items, taxes, discounts, validity dates. Preview and print or save as PDF. Everything stays private in your browser.',
+  title: 'Quotation & Estimate Generator – Professional Quotes Online',
+  description: 'Create professional quotations and estimates. Add line items, taxes, discounts and validity dates, then print or save as PDF. Fully private.',
   category: 'business',
   icon: '📝',
   color: 'violet',

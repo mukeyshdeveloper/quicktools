@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'favicon-generator',
   name: 'Favicon + App Icon Generator',
-  title: 'Favicon & App Icon Generator – All Sizes + PWA Manifest | QuickUtils',
+  title: 'Favicon & App Icon Generator – All Sizes + PWA Manifest',
   description:
-    'Generate complete favicon sets (16×16 to 512×512), Apple touch icons, and PWA icons from one square image. Includes ready-to-use manifest.json snippet. Everything runs locally.',
+    'Generate complete favicon sets (16x16 to 512x512), Apple touch icons and PWA icons from one image. Includes a ready-to-use manifest snippet.',
   category: 'developer',
   icon: '🖼️',
   color: 'blue',

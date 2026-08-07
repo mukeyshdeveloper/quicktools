@@ -303,7 +303,7 @@ export default function InvoiceGenerator() {
               <div className="flex justify-between items-start mb-8 border-b-2 border-gray-800 pb-4">
                 <div className="max-w-[50%]">
                   {logo && <img src={logo} alt="Company Logo" className="max-h-20 mb-2 object-contain" />}
-                  <h1 className="text-2xl font-bold uppercase">{data.fromName || 'Your Company'}</h1>
+                  <div className="text-2xl font-bold uppercase">{data.fromName || 'Your Company'}</div>
                   <p className="text-sm font-medium mt-1">{data.fromEmail}</p>
                   <p className="text-sm whitespace-pre-wrap">{data.fromAddress}</p>
                 </div>
@@ -397,7 +397,7 @@ export default function InvoiceGenerator() {
                   ) : (
                     <div className="h-14 w-14 bg-gray-100 rounded-xl mb-5 flex items-center justify-center text-gray-400 font-bold text-xs uppercase tracking-wider border border-gray-200">Logo</div>
                   )}
-                  <h1 className="text-2xl font-extrabold text-gray-900 mb-2 tracking-tight">{data.fromName || 'Your Company'}</h1>
+                  <div className="text-2xl font-extrabold text-gray-900 mb-2 tracking-tight">{data.fromName || 'Your Company'}</div>
                   <p className="text-sm font-medium text-gray-500 mb-1">{data.fromEmail}</p>
                   <p className="text-sm font-medium text-gray-500 whitespace-pre-wrap leading-relaxed">{data.fromAddress}</p>
                 </div>

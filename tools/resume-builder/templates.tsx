@@ -143,7 +143,7 @@ const MinimalTemplate = ({ data, skillsList, themeColor, fontFamily, spacing }: 
   return (
     <div style={{ fontFamily: getFontFamilyStyle(fontFamily), color: '#1f2937', padding: s.padding, fontSize: s.fontSize, lineHeight: s.lineHeight }} className="h-full bg-white">
       <div style={{ marginBottom: s.sectionGap, textAlign: 'center', borderBottom: `2px solid #f3f4f6`, paddingBottom: s.headerGap }}>
-        <h1 style={{ fontSize: '32px', fontWeight: '900', margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: '-0.05em' }} className="text-gray-900 leading-none">{data.fullName || 'Your Name'}</h1>
+        <div style={{ fontSize: '32px', fontWeight: '900', margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: '-0.05em' }} className="text-gray-900 leading-none">{data.fullName || 'Your Name'}</div>
         <p style={{ fontSize: '16px', color: themeHex, fontWeight: '700', letterSpacing: '1.5px', textTransform: 'uppercase', margin: `0 0 ${s.headerGap} 0` }}>{data.jobTitle || 'Job Title'}</p>
         <ContactInfo data={data} themeColorHex={themeHex} />
       </div>
@@ -268,7 +268,7 @@ const ModernTemplate = ({ data, skillsList, themeColor, fontFamily, spacing }: T
       {/* Sidebar (Left 35%) */}
       <div style={{ width: '35%', backgroundColor: '#1e293b', color: '#f8fafc', padding: s.padding, WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }} className="flex flex-col gap-6">
         <div>
-          <h1 style={{ fontSize: '26px', fontWeight: '900', lineHeight: '1.1', marginBottom: '8px' }} className="tracking-tight text-white">{data.fullName || 'Your Name'}</h1>
+          <div style={{ fontSize: '26px', fontWeight: '900', lineHeight: '1.1', marginBottom: '8px' }} className="tracking-tight text-white">{data.fullName || 'Your Name'}</div>
           <p style={{ fontSize: '14px', color: themeHex, fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px' }}>{data.jobTitle || 'Job Title'}</p>
         </div>
 
@@ -406,7 +406,7 @@ const ClassicTemplate = ({ data, skillsList, themeColor, fontFamily, spacing }: 
   return (
     <div style={fontStyle} className="bg-white h-full border border-gray-100">
       <div className="text-center" style={{ marginBottom: s.sectionGap }}>
-        <h1 style={{ fontSize: '36px', fontWeight: 'normal', marginBottom: '4px', letterSpacing: '-0.5px' }}>{data.fullName || 'Your Name'}</h1>
+        <div style={{ fontSize: '36px', fontWeight: 'normal', marginBottom: '4px', letterSpacing: '-0.5px' }}>{data.fullName || 'Your Name'}</div>
         <p style={{ fontSize: '16px', fontStyle: 'italic', color: '#4b5563', marginBottom: '12px' }}>{data.jobTitle}</p>
         <ContactInfo data={data} separator=" | " themeColorHex={themeHex} />
       </div>
@@ -529,7 +529,7 @@ const ElegantTemplate = ({ data, skillsList, themeColor, fontFamily, spacing }: 
 
       <div style={{ marginBottom: s.sectionGap }} className="pt-4 flex flex-col md:flex-row md:justify-between md:items-end border-b border-gray-100 pb-6">
         <div>
-          <h1 style={{ fontSize: '38px', fontWeight: '300', color: '#0f172a', letterSpacing: '-1.5px', marginBottom: '4px' }} className="leading-none">{data.fullName || 'Your Name'}</h1>
+          <div style={{ fontSize: '38px', fontWeight: '300', color: '#0f172a', letterSpacing: '-1.5px', marginBottom: '4px' }} className="leading-none">{data.fullName || 'Your Name'}</div>
           <p style={{ fontSize: '16px', color: themeHex, fontWeight: '600', letterSpacing: '1.5px', textTransform: 'uppercase' }}>{data.jobTitle || 'Job Title'}</p>
         </div>
         <div className="mt-4 md:mt-0 text-left md:text-right text-[12px] text-slate-500 space-y-1">
@@ -655,7 +655,7 @@ const BoldTemplate = ({ data, skillsList, themeColor, fontFamily, spacing }: Tem
   return (
     <div style={{ fontFamily: getFontFamilyStyle(fontFamily), color: '#374151', fontSize: s.fontSize, lineHeight: s.lineHeight }} className="h-full bg-white border border-gray-100 print:border-none">
       <div style={{ backgroundColor: themeHex, padding: s.padding, WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }} className="text-white">
-        <h1 className="text-4xl font-extrabold tracking-tight uppercase leading-none mb-1">{data.fullName || 'Your Name'}</h1>
+        <div className="text-4xl font-extrabold tracking-tight uppercase leading-none mb-1">{data.fullName || 'Your Name'}</div>
         <p className="text-lg font-semibold tracking-wider uppercase opacity-90 mb-4">{data.jobTitle || 'Job Title'}</p>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs opacity-80 pt-2 border-t border-white/20">
           {data.email && <span>E: {data.email}</span>}
@@ -788,7 +788,7 @@ const CreativeTemplate = ({ data, skillsList, themeColor, fontFamily, spacing }:
       
       <div className="mb-8 relative z-10 pl-6">
         <div style={{ backgroundColor: themeHex }} className="absolute -left-[7px] top-2.5 w-3.5 h-3.5 rounded-full" />
-        <h1 style={{ fontSize: '38px', fontWeight: '900', color: themeHex }} className="tracking-tight leading-none mb-1">{data.fullName || 'Your Name'}</h1>
+        <div style={{ fontSize: '38px', fontWeight: '900', color: themeHex }} className="tracking-tight leading-none mb-1">{data.fullName || 'Your Name'}</div>
         <p className="text-lg font-medium text-gray-600 mb-4">{data.jobTitle}</p>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 font-medium">
           {data.email && <span>E: {data.email}</span>}
@@ -918,7 +918,7 @@ const ExecutiveTemplate = ({ data, skillsList, themeColor, fontFamily, spacing }
   return (
     <div style={serifFont} className="h-full bg-white border border-gray-100">
       <div style={{ marginBottom: s.sectionGap }} className="text-center">
-        <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: '#0f172a', letterSpacing: '-0.5px', marginBottom: '6px' }} className="font-serif uppercase">{data.fullName || 'Your Name'}</h1>
+        <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#0f172a', letterSpacing: '-0.5px', marginBottom: '6px' }} className="font-serif uppercase">{data.fullName || 'Your Name'}</div>
         <p style={{ fontSize: '15px', color: themeHex, fontWeight: 'bold', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '12px' }}>{data.jobTitle || 'Job Title'}</p>
         
         {/* Triple line accent under title */}
@@ -1037,7 +1037,7 @@ const StartupTemplate = ({ data, skillsList, themeColor, fontFamily, spacing }: 
     <div style={{ fontFamily: getFontFamilyStyle(fontFamily), color: '#334155', padding: s.padding, fontSize: s.fontSize, lineHeight: s.lineHeight }} className="h-full bg-white border border-gray-100">
       <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-8 gap-4">
         <div>
-          <h1 style={{ fontSize: '36px', fontWeight: '900', letterSpacing: '-1.5px', color: '#0f172a' }} className="leading-none mb-1">{data.fullName || 'Your Name'}</h1>
+          <div style={{ fontSize: '36px', fontWeight: '900', letterSpacing: '-1.5px', color: '#0f172a' }} className="leading-none mb-1">{data.fullName || 'Your Name'}</div>
           <p style={{ color: themeHex }} className="text-base font-bold uppercase tracking-wider">{data.jobTitle || 'Job Title'}</p>
         </div>
         <div className="flex flex-wrap md:flex-col gap-x-4 gap-y-1 md:items-end text-[12px] text-slate-500">
@@ -1175,7 +1175,7 @@ const TechTemplate = ({ data, skillsList, themeColor, fontFamily, spacing }: Tem
       <div className="mb-6 pb-4 border-b border-gray-100">
         <div className="flex justify-between items-start flex-col sm:flex-row">
           <div>
-            <h1 className="text-3xl font-black text-gray-900 mb-1 leading-none">{data.fullName || 'Your Name'}</h1>
+            <div className="text-3xl font-black text-gray-900 mb-1 leading-none">{data.fullName || 'Your Name'}</div>
             <p style={{ color: themeHex }} className="text-xs font-extrabold">&lt; {data.jobTitle || 'Job Title'} /&gt;</p>
           </div>
           <div className="mt-4 sm:mt-0 text-left sm:text-right text-[11px] text-gray-500 space-y-0.5">
@@ -1289,7 +1289,7 @@ const AcademicTemplate = ({ data, skillsList, themeColor, fontFamily, spacing }:
   return (
     <div style={serifFont} className="h-full bg-white border border-gray-100">
       <div className="text-center" style={{ marginBottom: s.sectionGap }}>
-        <h1 className="text-3xl font-bold uppercase tracking-tight text-gray-900 mb-1">{data.fullName || 'Your Name'}</h1>
+        <div className="text-3xl font-bold uppercase tracking-tight text-gray-900 mb-1">{data.fullName || 'Your Name'}</div>
         <p className="text-base text-gray-600 tracking-wide uppercase italic mb-3">{data.jobTitle || 'Job Title'}</p>
         <ContactInfo data={data} separator=" | " themeColorHex={themeHex} />
       </div>

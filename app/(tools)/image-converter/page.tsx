@@ -8,7 +8,7 @@ import { generateToolSchema } from '@/lib/schema';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.thequickutils.com';
 
 export const metadata: Metadata = {
-  title: meta.title,
+  title: { absolute: meta.title },
   description: meta.description,
   keywords: meta.keywords,
   alternates: { canonical: meta.canonical },

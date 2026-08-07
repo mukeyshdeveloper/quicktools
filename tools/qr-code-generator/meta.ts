@@ -3,7 +3,7 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'qr-code-generator',
   name: 'QR Code & Barcode Generator',
-  title: 'QR Code & Barcode Generator – Free PNG + SVG | QuickUtils',
+  title: 'QR Code & Barcode Generator – Free PNG + SVG',
   description:
     'Free QR code and barcode generator. Create QR codes for URL, Wi-Fi, vCard, SMS, and barcodes in CODE128, EAN-13, UPC, CODE39, and more. Download PNG or SVG.',
   category: 'generator',

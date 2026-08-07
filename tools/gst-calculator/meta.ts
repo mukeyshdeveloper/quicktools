@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'gst-calculator',
   name: 'GST Calculator',
-  title: 'GST Calculator – Calculate Inclusive & Exclusive GST with CGST/SGST/IGST',
+  title: 'GST Calculator – Inclusive & Exclusive with CGST/SGST/IGST',
   description:
-    'Free GST Calculator for India. Instantly calculate GST inclusive and exclusive amounts. Get accurate CGST, SGST & IGST breakup for any GST rate (5%, 12%, 18%, 28%). Works offline.',
+    'Free GST calculator for India. Calculate GST inclusive and exclusive amounts with accurate CGST, SGST and IGST breakup for 5%, 12%, 18% and 28%.',
   category: 'calculator',
   icon: '🧾',
   color: 'emerald',

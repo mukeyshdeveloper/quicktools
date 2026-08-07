@@ -3,7 +3,7 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'invoice-number-generator',
   name: 'Invoice Number Generator + Tracker',
-  title: 'Invoice Number Generator & Tracker – Sequential IDs | QuickUtils',
+  title: 'Invoice Number Generator & Tracker – Sequential IDs',
   description: 'Generate clean sequential invoice numbers with custom prefixes. Track used numbers, dates, and clients locally. Never reuse or skip numbers again.',
   category: 'business',
   icon: '🔢',

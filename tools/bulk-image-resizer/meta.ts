@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'bulk-image-resizer',
   name: 'Bulk Image Resizer',
-  title: 'Bulk Image Resizer – Resize Many Photos Instantly in Browser | QuickUtils',
+  title: 'Bulk Image Resizer – Resize Many Photos Instantly in Browser',
   description:
-    'Resize dozens of images at once. Set max dimensions, exact sizes, or percentage scale. Preserve aspect ratio, choose output format, and download all results. Completely private — no uploads.',
+    'Resize dozens of images at once. Set max dimensions, exact sizes or percentage scale, pick a format and download all results. No uploads, fully private.',
   category: 'generator',
   icon: '📐',
   color: 'sky',

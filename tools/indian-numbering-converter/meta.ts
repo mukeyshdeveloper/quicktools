@@ -3,8 +3,8 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'indian-numbering-converter',
   name: 'Indian Numbering System Converter',
-  title: 'Indian Numbering Converter – Lakh, Crore to Million, Billion | QuickUtils',
-  description: 'Convert between Indian numbering (Lakh, Crore, Arab) and International (Thousand, Million, Billion). Format numbers with correct commas instantly. Essential for finance, real estate, and business in India.',
+  title: 'Indian Numbering Converter – Lakh, Crore to Million, Billion',
+  description: 'Convert between Indian numbering (lakh, crore, arab) and international (thousand, million, billion). Format numbers with correct commas instantly.',
   category: 'calculator',
   icon: '💱',
   color: 'amber',

@@ -15,6 +15,19 @@ const config: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+
+  // Canonical host is the apex domain. Permanently redirect www so crawl
+  // budget and link equity are not split across two hostnames.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.thequickutils.com' }],
+        destination: 'https://thequickutils.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default config;

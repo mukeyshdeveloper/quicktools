@@ -4,9 +4,9 @@ import { generateWebPageSchema } from '@/lib/schema';
 import { absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Free Developer Tools – JSON, SQL, Regex, Timestamps, Gitignore & More',
+  title: { absolute: 'Free Developer Tools – JSON, SQL, Regex & Timestamps' },
   description:
-    'Essential free developer utilities. Format JSON & SQL, generate mocks & regex from examples, convert timestamps across zones, optimize base64 images, create .gitignore files. All run 100% in your browser.',
+    'Free developer utilities: format JSON and SQL, generate regex and mocks, convert timestamps, create .gitignore files. Runs in your browser.',
   alternates: { canonical: '/developer-tools' },
 };
 

@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'small-savings-calculator',
   name: 'Small Savings Schemes Calculator',
-  title: 'PPF, NSC & KVP Calculator – Small Savings Maturity Calculator',
+  title: 'PPF, NSC & KVP Calculator – Small Savings Maturity',
   description:
-    'Free calculator for Government Small Savings Schemes: PPF, NSC, and KVP. Calculate maturity amount, interest earned, and total returns with latest interest rates.',
+    'Free calculator for PPF, NSC and KVP small savings schemes. Calculate maturity amount, interest earned and total returns with the latest rates.',
   category: 'calculator',
   icon: '🏦',
   color: 'emerald',

@@ -4,7 +4,7 @@ import { generateWebPageSchema } from '@/lib/schema';
 import { absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Free Online Generators – Password, QR Code, UUID, Favicon, License & More',
+  title: { absolute: 'Free Online Generators – Password, QR Code, UUID & Favicon' },
   description:
     'Powerful free generators for passwords, QR codes, UUIDs, favicons, meta tags, CSS, and open source licenses. All tools run 100% in your browser with no signup.',
   alternates: { canonical: '/generators' },

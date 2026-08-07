@@ -5,7 +5,7 @@ export const meta: ToolMeta = {
   name: 'EMI Calculator',
   title: 'EMI Calculator – Home, Car & Personal Loan EMI (India)',
   description:
-    'Free EMI calculator for Indian loans. Get monthly EMI, total interest, and full repayment schedule for home, car, and personal loans using reducing balance method.',
+    'Free EMI calculator for Indian loans. Get your monthly EMI, total interest and a full repayment schedule for home, car and personal loans.',
   category: 'calculator',
   icon: '🏦',
   color: 'blue',

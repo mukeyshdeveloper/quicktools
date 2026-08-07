@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'api-response-mock-generator',
   name: 'API Response Mock Generator',
-  title: 'API Mock Generator – Realistic JSON Responses & Code Snippets | QuickUtils',
+  title: 'API Mock Generator – Fake JSON Responses & Code Snippets',
   description:
-    'Generate realistic API mock responses instantly. Define schema or examples, get valid JSON, error cases, and ready-to-use curl/fetch/axios code. Perfect for frontend development, testing, and documentation.',
+    'Generate realistic API mock responses instantly. Define a schema, get valid JSON, error cases, and ready-to-use curl, fetch and axios code.',
   category: 'developer',
   icon: '🔌',
   color: 'blue',

@@ -4,9 +4,9 @@ import { generateWebPageSchema } from '@/lib/schema';
 import { absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Free Business Tools – Quotes, Invoices, Break-Even, CRM & More',
+  title: { absolute: 'Free Business Tools – Quotes, Invoices & Break-Even' },
   description:
-    'Free professional business tools: Quotation & Invoice tools, Pricing calculators, Lead Tracker, License Generator, Number Converters, and more. All run privately in your browser.',
+    'Free business tools: quotation and invoice generators, pricing and break-even calculators, lead tracker and more. All run privately in your browser.',
   alternates: { canonical: '/business-tools' },
   openGraph: {
     title: 'Free Business Tools – Quotes, Invoices, CRM & Calculators | QuickUtils',

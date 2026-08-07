@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'tax-regime-comparator',
   name: 'Old vs New Tax Regime Comparator',
-  title: 'Old vs New Tax Regime Calculator – Which is Better for You in 2025-26?',
+  title: 'Old vs New Tax Regime Calculator – 2025-26 Comparison',
   description:
-    'Free Old vs New Tax Regime Calculator for India (FY 2025-26). Compare your tax under both regimes with deductions, standard deduction & rebate. Find out which regime saves you more money.',
+    'Free old vs new tax regime calculator for India (FY 2025-26). Compare tax under both regimes with deductions and rebate to see which saves more.',
   category: 'calculator',
   icon: '📊',
   color: 'blue',

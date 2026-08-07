@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Footer(): React.ReactElement {
   return (
@@ -43,7 +44,16 @@ export default function Footer(): React.ReactElement {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-xs text-muted/60">
         <p>© 2026 QuickUtils · Made in India 🇮🇳</p>
         <a href="https://pitchwall.co/product/quickutils?utm_source=badge" target="_blank" rel="noopener noreferrer" className="hover:opacity-75 transition-opacity">
-          <img src="https://pitchwall.co/images/listed/pitchwall-light.png" width="140" height="48" alt="Listed on PitchWall" className="h-[48px] w-auto"/>
+          {/* Self-hosted: the remote copy was auto-preloaded as a high-priority
+              image on every page, competing with LCP for a footer badge. */}
+          <Image
+            src="/pitchwall-light.png"
+            width={140}
+            height={48}
+            alt="Listed on PitchWall"
+            className="h-[48px] w-auto"
+            loading="lazy"
+          />
         </a>
       </div>
     </div>

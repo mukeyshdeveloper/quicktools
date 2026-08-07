@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'pomodoro-timer',
   name: 'Pomodoro Timer',
-  title: 'Pomodoro Timer – 25/5 Focus Timer with Stats & History | QuickUtils',
+  title: 'Pomodoro Timer – 25/5 Focus Timer with Stats & History',
   description:
-    'Free Pomodoro timer with tasks, auto breaks, session tracking, daily stats, and per-task time breakdowns. Tag your focus sessions to see exactly where your deep work goes.',
+    'Free Pomodoro timer with tasks, auto breaks, session tracking and daily stats. Tag focus sessions to see exactly where your deep work goes.',
   category: 'calculator',
   icon: '🍅',
   color: 'red',

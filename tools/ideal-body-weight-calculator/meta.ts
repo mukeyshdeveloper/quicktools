@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'ideal-body-weight-calculator',
   name: 'Ideal Body Weight Calculator',
-  title: 'Ideal Body Weight Calculator – Devine, Robinson, Miller (Free)',
+  title: 'Ideal Body Weight Calculator – Devine, Robinson, Miller',
   description:
-    'Calculate your ideal body weight using the three most trusted medical formulas: Devine, Robinson, and Miller. Useful for health goals, nutrition planning, and clinical dosing estimates.',
+    'Calculate ideal body weight with the Devine, Robinson and Miller formulas. Useful for health goals, nutrition planning and clinical estimates.',
   category: 'health',
   icon: '⚖️',
   color: 'amber',

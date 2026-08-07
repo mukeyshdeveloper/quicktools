@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'home-loan-eligibility-calculator',
   name: 'Home Loan Eligibility Calculator',
-  title: 'Home Loan Eligibility Calculator – Check How Much Loan You Can Get',
+  title: 'Home Loan Eligibility Calculator – How Much Can You Get?',
   description:
-    'Free Home Loan Eligibility Calculator for India. Instantly find out the maximum home loan you can get based on your income, existing EMIs, age, and FOIR. Complements our EMI Calculator.',
+    'Free home loan eligibility calculator for India. Find the maximum loan you can get based on your income, existing EMIs, age and FOIR.',
   category: 'calculator',
   icon: '🏠',
   color: 'blue',

@@ -3,7 +3,7 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'habit-tracker',
   name: 'Habit Tracker',
-  title: 'Habit Tracker – Build Daily Streaks & Simple Habits | QuickUtils',
+  title: 'Habit Tracker – Build Daily Streaks & Simple Habits',
   description:
     'Free simple habit tracker. Add habits, check them off daily, watch current and longest streaks grow. Visual calendar grids and zero-friction daily logging.',
   category: 'calculator',

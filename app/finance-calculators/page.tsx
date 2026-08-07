@@ -4,7 +4,7 @@ import { generateWebPageSchema } from '@/lib/schema';
 import { SITE_NAME, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Free Finance Calculators – EMI, SIP, ROI, Compound Interest & More',
+  title: { absolute: 'Free Finance Calculators – EMI, SIP, ROI & Compound Interest' },
   description:
     'Free financial calculators for India and worldwide. Calculate EMI, SIP returns, compound interest, salary, ROI, and more. 100% private, no signup.',
   alternates: { canonical: '/finance-calculators' },

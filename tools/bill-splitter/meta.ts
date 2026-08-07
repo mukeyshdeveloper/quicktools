@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'bill-splitter',
   name: 'Advanced Bill Splitter',
-  title: 'Bill Splitter – Smart Group Expense Sharing & Optimal Settlements | QuickUtils',
+  title: 'Bill Splitter – Split Group Expenses & Settle Up Fast',
   description:
-    'Most advanced free bill splitter. Handle itemized bills, custom shares, tips/taxes, multiple payers, and get perfect settlement suggestions. Works for dinners, rent, trips, projects, and any group expense.',
+    'Free bill splitter for itemized bills, custom shares, tips, taxes and multiple payers. Get perfect settlement suggestions for any group expense.',
   category: 'business',
   icon: '💸',
   color: 'emerald',

@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'regex-generator',
   name: 'Regex Generator',
-  title: 'Regex Generator – Create Patterns from Example Strings | QuickUtils',
+  title: 'Regex Generator – Create Patterns from Example Strings',
   description:
-    'Turn example strings into accurate regular expressions. Provide positive and negative examples, get a smart regex with explanation, test cases, and flags. Great for beginners and power users alike.',
+    'Turn example strings into accurate regular expressions. Give positive and negative examples to get a regex with explanation, test cases and flags.',
   category: 'developer',
   icon: '🔍',
   color: 'violet',

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'About Us | QuickUtils',
+  title: 'About Us',
   description: 'Learn about QuickUtils - your one-stop platform for fast, free, and secure online tools.',
   alternates: { canonical: '/about' },
 };

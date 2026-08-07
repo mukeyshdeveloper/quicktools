@@ -3,9 +3,9 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'calorie-deficit-planner',
   name: 'Calorie Deficit Planner',
-  title: 'Calorie Deficit Planner – Safe Weight Loss Timeline Calculator',
+  title: 'Calorie Deficit Planner – Safe Weight Loss Timeline',
   description:
-    'Plan sustainable weight loss. Calculate exact daily calorie target, weeks to goal, and realistic timeline based on your weekly loss target. Includes visual progress chart and safety warnings.',
+    'Plan sustainable weight loss. Get your daily calorie target, weeks to goal and a realistic timeline with a visual progress chart and safety warnings.',
   category: 'health',
   icon: '📉',
   color: 'orange',

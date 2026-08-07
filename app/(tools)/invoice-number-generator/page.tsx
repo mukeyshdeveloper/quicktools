@@ -6,7 +6,7 @@ import AdBanner from '@/components/layout/AdBanner';
 import { generateToolSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: meta.title,
+  title: { absolute: meta.title },
   description: meta.description,
   keywords: meta.keywords,
   alternates: { canonical: meta.canonical },

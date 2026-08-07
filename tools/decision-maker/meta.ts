@@ -3,7 +3,7 @@ import type { ToolMeta } from '@/types';
 export const meta: ToolMeta = {
   slug: 'decision-maker',
   name: 'Decision Maker',
-  title: 'Decision Maker – Random Choice & Weighted Picker | QuickUtils',
+  title: 'Decision Maker – Random Choice & Weighted Picker',
   description:
     'Free decision maker tool. Enter options for pure random picks or assign weights for smart weighted decisions. Great for choices, raffles, or team votes.',
   category: 'calculator',
