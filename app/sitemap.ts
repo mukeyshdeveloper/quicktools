@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getAllTools } from '@/lib/tools';
+import { CONVERTERS } from '@/lib/converters';
 import { SITE_URL, absoluteUrl } from '@/lib/site';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -75,5 +76,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     ...toolEntries,
+    // Programmatic converter pages (/kg-to-lbs, /cm-to-inches, ...)
+    ...CONVERTERS.map((c) => ({
+      url: absoluteUrl(`/${c.slug}`),
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
   ];
 }

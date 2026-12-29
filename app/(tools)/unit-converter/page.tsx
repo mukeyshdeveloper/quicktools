@@ -101,6 +101,22 @@ export default function UnitConverterPage() {
 
           <FAQSection faqs={meta.faqs} />
 
+          <h2>Popular Conversions</h2>
+          <ul className="list-disc pl-5">
+            <li><Link href="/kg-to-lbs">Kg to Lbs Converter</Link></li>
+            <li><Link href="/lbs-to-kg">Lbs to Kg Converter</Link></li>
+            <li><Link href="/cm-to-inches">Cm to Inches Converter</Link></li>
+            <li><Link href="/inches-to-cm">Inches to Cm Converter</Link></li>
+            <li><Link href="/celsius-to-fahrenheit">Celsius to Fahrenheit Converter</Link></li>
+            <li><Link href="/fahrenheit-to-celsius">Fahrenheit to Celsius Converter</Link></li>
+            <li><Link href="/km-to-miles">Km to Miles Converter</Link></li>
+            <li><Link href="/miles-to-km">Miles to Km Converter</Link></li>
+            <li><Link href="/liters-to-gallons">Liters to Gallons Converter</Link></li>
+            <li><Link href="/meters-to-feet">Meters to Feet Converter</Link></li>
+            <li><Link href="/grams-to-ounces">Grams to Ounces Converter</Link></li>
+            <li><Link href="/kmh-to-mph">Kmh to Mph Converter</Link></li>
+          </ul>
+
           <h2>Related Tools</h2>
           <ul className="list-disc pl-5">
             <li><Link href="/bmi-calculator">BMI Calculator</Link> — works in metric and imperial</li>
