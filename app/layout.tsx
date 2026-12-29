@@ -41,6 +41,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
   applicationName: SITE_NAME,
+  other: { 'p:domain_verify': 'b405eb38859755ffd2cf16f86c7248da' },
   alternates: { canonical: '/' },
   openGraph: {
     title: `${SITE_NAME} – Free Online Tools for Everyday Tasks`,
