@@ -2,7 +2,11 @@
 
 > **Free, fast, and SEO-optimised web utility tools — all running 100% in your browser.**
 
-🌐 **Live Site:** [www.thequickutils.com](https://www.thequickutils.com)
+🌐 **Live Site:** [thequickutils.com](https://thequickutils.com)
+
+63 free online tools + 60 unit converter pages. No sign-up, everything runs in your browser.
+
+**Popular tools:** [Age Calculator](https://thequickutils.com/age-calculator) · [BMI Calculator](https://thequickutils.com/bmi-calculator) · [Percentage Calculator](https://thequickutils.com/percentage-calculator) · [Word Counter](https://thequickutils.com/word-counter) · [Unit Converter](https://thequickutils.com/unit-converter) · [Kg to Lbs](https://thequickutils.com/kg-to-lbs) · [Password Generator](https://thequickutils.com/password-generator) · [QR Code Generator](https://thequickutils.com/qr-code-generator) · [JSON Formatter](https://thequickutils.com/json-formatter) · [Image Compressor](https://thequickutils.com/image-compressor)
 
 ---
 
