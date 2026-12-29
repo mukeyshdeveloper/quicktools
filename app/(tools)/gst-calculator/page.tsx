@@ -76,7 +76,11 @@ export default function GstCalculatorPage() {
 
           <h3 className="text-xl font-semibold text-text mt-8">Common GST Rates in India</h3>
           <p>
-            The most frequently used GST slabs are 5%, 12%, 18%, and 28%. Our calculator includes quick preset buttons for all these rates plus support for custom rates like 3% or 0.25%.
+            Since 22 September 2025, India follows the GST 2.0 structure: 0% on essentials, a 5% merit rate
+            for daily-use goods, an 18% standard rate for most goods and services, and a special 40% rate for
+            sin and luxury goods. The old 12% and 28% slabs were removed — most 12% items moved to 5% and most
+            28% items moved to 18%. Our calculator has preset buttons for 0%, 5%, 18% and 40%, plus a custom
+            rate box for special rates like 3% (gold) or 0.25% (rough precious stones).
           </p>
 
           <h2 className="text-2xl font-bold text-text tracking-tight mt-10">Why Use Our GST Calculator?</h2>

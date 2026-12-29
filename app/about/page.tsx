@@ -17,7 +17,7 @@ export default function AboutPage() {
         
         <div className="prose-section space-y-6 text-muted leading-relaxed">
           <p className="text-lg text-text font-medium">
-            QuickUtils is a collection of 20+ free, fast, and secure web tools designed to make your daily tasks easier.
+            QuickUtils is a collection of 83 free, fast, and secure web tools designed to make your daily tasks easier.
           </p>
 
           <h2 className="text-xl font-bold text-text mt-8 mb-4">Our Mission</h2>
@@ -36,7 +36,7 @@ export default function AboutPage() {
             We provide a wide range of utilities across various categories:
           </p>
           <ul className="list-disc pl-5 space-y-2 mt-2">
-            <li><strong>Finance:</strong> EMI, SIP, ROI, and Compound Interest calculators.</li>
+            <li><strong>Finance:</strong> EMI, SIP, GST, income-tax, HRA, EPF and gratuity calculators made for India.</li>
             <li><strong>Business:</strong> Invoice generators, Resume builders, and Salary slip makers.</li>
             <li><strong>Developer:</strong> Base64 encoding, JWT decoding, and JSON formatting.</li>
             <li><strong>Text & Media:</strong> Case converters, Diff checkers, and Lorem Ipsum generators.</li>

@@ -5,7 +5,7 @@ export const meta: ToolMeta = {
   name: 'GST Calculator',
   title: 'GST Calculator – Inclusive & Exclusive with CGST/SGST/IGST',
   description:
-    'Free GST calculator for India. Calculate GST inclusive and exclusive amounts with accurate CGST, SGST and IGST breakup for 5%, 12%, 18% and 28%.',
+    'Free GST calculator for India. Calculate GST inclusive and exclusive amounts with accurate CGST, SGST and IGST breakup for the new 0%, 5%, 18% and 40% GST slabs.',
   category: 'calculator',
   icon: '🧾',
   color: 'emerald',
@@ -17,6 +17,9 @@ export const meta: ToolMeta = {
     'gst amount calculator',
     'calculate gst online',
     '18% gst calculator',
+    'new gst rates 2025',
+    'gst 2.0 calculator',
+    '5% 18% 40% gst slab',
     'gst breakup calculator',
     'intra state gst',
     'inter state gst',
@@ -35,6 +38,14 @@ export const meta: ToolMeta = {
     {
       question: 'How is CGST and SGST calculated?',
       answer: 'For intra-state transactions, the total GST is split equally into CGST (Central GST) and SGST (State GST). For example, on 18% GST, CGST = 9% and SGST = 9%.',
+    },
+    {
+      question: 'What are the current GST rates in India?',
+      answer: 'Since 22 September 2025 (GST 2.0), India has a simplified structure: 0% on essentials, 5% merit rate for daily-use goods, 18% standard rate for most goods and services, and a special 40% rate for sin and luxury goods. The old 12% and 28% slabs were removed.',
+    },
+    {
+      question: 'How do I calculate GST on Rs 10,000 at 18%?',
+      answer: 'GST exclusive: Rs 10,000 + 18% = Rs 1,800 GST, total Rs 11,800. Intra-state it splits into CGST Rs 900 + SGST Rs 900; inter-state it is IGST Rs 1,800. If Rs 11,800 already includes GST, the base value is Rs 10,000.',
     },
     {
       question: 'Does this GST calculator work offline?',

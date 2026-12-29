@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { calculateGST, formatINR, type GstMode, type SupplyType, type GstResult } from './utils';
 import { RotateCcw, Copy, Check } from 'lucide-react';
 
-const GST_RATES = [3, 5, 12, 18, 28]; // Common Indian GST rates including 3% for certain goods
+const GST_RATES = [0, 5, 18, 40]; // GST 2.0 slabs since 22 Sep 2025; custom rate covers 3%, 0.25% etc.
 
 export default function GstCalculator() {
   const [amount, setAmount] = useState('10000');
@@ -147,7 +147,7 @@ Total Payable: ${formatINR(result.totalAmount)}
             </span>
           </div>
 
-          <div className="grid grid-cols-5 gap-2 mb-3">
+          <div className="grid grid-cols-4 gap-2 mb-3">
             {GST_RATES.map((r) => (
               <button
                 key={r}
