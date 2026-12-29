@@ -70,7 +70,6 @@ export default function TimestampConverterPage() {
             <ul className="list-disc pl-5 mt-2 text-sm text-muted space-y-1">
               <li><Link href="/cron-expression-parser" className="text-brand underline">Cron Expression Parser</Link></li>
               <li><Link href="/hash-generator" className="text-brand underline">Hash Generator</Link></li>
-              <li><Link href="/regex-generator" className="text-brand underline">Regex Generator</Link></li>
             </ul>
           </div>
         </section>

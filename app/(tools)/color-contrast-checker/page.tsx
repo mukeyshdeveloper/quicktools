@@ -61,7 +61,6 @@ export default function ColorContrastCheckerPage() {
             <h2>Related Developer Tools</h2>
             <ul className="list-disc pl-5 mt-2 text-sm text-muted space-y-1">
               <li><Link href="/hash-generator" className="text-brand underline">Hash Generator</Link></li>
-              <li><Link href="/jwt-encoder" className="text-brand underline">JWT Encoder</Link></li>
             </ul>
           </div>
         </section>

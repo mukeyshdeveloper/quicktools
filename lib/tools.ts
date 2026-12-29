@@ -45,11 +45,7 @@ import { meta as percentageCalculatorMeta } from '@/tools/percentage-calculator/
 import { meta as discountCalculatorMeta } from '@/tools/discount-calculator/meta';
 import { meta as tipCalculatorMeta } from '@/tools/tip-calculator/meta';
 import { meta as gstCalculatorMeta } from '@/tools/gst-calculator/meta';
-import { meta as taxRegimeComparatorMeta } from '@/tools/tax-regime-comparator/meta';
-import { meta as epfGratuityCalculatorMeta } from '@/tools/epf-gratuity-calculator/meta';
 import { meta as homeLoanEligibilityMeta } from '@/tools/home-loan-eligibility-calculator/meta';
-import { meta as hraExemptionMeta } from '@/tools/hra-exemption-calculator/meta';
-import { meta as smallSavingsMeta } from '@/tools/small-savings-calculator/meta';
 import { meta as dateDifferenceMeta } from '@/tools/date-difference-calculator/meta';
 import { meta as faviconGeneratorMeta } from '@/tools/favicon-generator/meta';
 import { meta as base64ToImageMeta } from '@/tools/base64-to-image/meta';
@@ -65,41 +61,25 @@ import { meta as calorieDeficitMeta } from '@/tools/calorie-deficit-planner/meta
 
 // Productivity tools
 import { meta as pomodoroMeta } from '@/tools/pomodoro-timer/meta';
-import { meta as habitMeta } from '@/tools/habit-tracker/meta';
-import { meta as decisionMeta } from '@/tools/decision-maker/meta';
-import { meta as meetingCostMeta } from '@/tools/meeting-cost-calculator/meta';
 
 // Travel & Group Finance
-import { meta as tripPlannerMeta } from '@/tools/trip-planner/meta';
 import { meta as billSplitterMeta } from '@/tools/bill-splitter/meta';
 
 // New Developer Tools
 import { meta as contrastMeta } from '@/tools/color-contrast-checker/meta';
 import { meta as hashMeta } from '@/tools/hash-generator/meta';
-import { meta as jwtEncoderMeta } from '@/tools/jwt-encoder/meta';
 
 // Batch 6 — More Developer Tools
-import { meta as apiMockMeta } from '@/tools/api-response-mock-generator/meta';
 import { meta as sqlFmtMeta } from '@/tools/sql-formatter-minifier/meta';
-import { meta as regexGenMeta } from '@/tools/regex-generator/meta';
 import { meta as tsConvMeta } from '@/tools/timestamp-converter/meta';
-import { meta as b64ImgMeta } from '@/tools/base64-image-optimizer/meta';
-import { meta as gitignoreMeta } from '@/tools/gitignore-generator/meta';
 import { meta as bulkResizerMeta } from '@/tools/bulk-image-resizer/meta';
-import { meta as mockupMeta } from '@/tools/mockup-generator/meta';
 import { meta as watermarkMeta } from '@/tools/image-watermark/meta';
 import { meta as imagesToPdfMeta } from '@/tools/images-to-pdf/meta';
 import { meta as breakEvenMeta } from '@/tools/break-even-calculator/meta';
 import { meta as profitMarginMeta } from '@/tools/profit-margin-calculator/meta';
 import { meta as quotationMeta } from '@/tools/quotation-generator/meta';
-import { meta as leadTrackerMeta } from '@/tools/lead-tracker/meta';
-import { meta as invoiceNumMeta } from '@/tools/invoice-number-generator/meta';
 
 // Converters, Licenses & Advanced Health
-import { meta as indianNumMeta } from '@/tools/indian-numbering-converter/meta';
-import { meta as licenseMeta } from '@/tools/license-generator/meta';
-import { meta as pregWeekMeta } from '@/tools/pregnancy-week-tracker/meta';
-import { meta as sleepDebtMeta } from '@/tools/sleep-debt-calculator/meta';
 import { meta as pdfToImageMeta } from '@/tools/pdf-to-image/meta';
 import { meta as visitingCardGeneratorMeta } from '@/tools/visiting-card-generator/meta';
 
@@ -148,11 +128,7 @@ export const tools: ToolMeta[] = [
   discountCalculatorMeta,
   tipCalculatorMeta,
   gstCalculatorMeta,
-  taxRegimeComparatorMeta,
-  epfGratuityCalculatorMeta,
   homeLoanEligibilityMeta,
-  hraExemptionMeta,
-  smallSavingsMeta,
   dateDifferenceMeta,
   faviconGeneratorMeta,
   base64ToImageMeta,
@@ -166,39 +142,23 @@ export const tools: ToolMeta[] = [
   calorieDeficitMeta,
   // Productivity
   pomodoroMeta,
-  habitMeta,
-  decisionMeta,
-  meetingCostMeta,
   // Travel & Group Finance
-  tripPlannerMeta,
   billSplitterMeta,
   // Developer Tools (new)
   contrastMeta,
   hashMeta,
-  jwtEncoderMeta,
   // Developer Tools batch 6
-  apiMockMeta,
   sqlFmtMeta,
-  regexGenMeta,
   tsConvMeta,
-  b64ImgMeta,
-  gitignoreMeta,
   // Image Tools batch
   bulkResizerMeta,
-  mockupMeta,
   watermarkMeta,
   imagesToPdfMeta,
   // Business Tools batch
   breakEvenMeta,
   profitMarginMeta,
   quotationMeta,
-  leadTrackerMeta,
-  invoiceNumMeta,
   // Converters, Licenses & Advanced Health
-  indianNumMeta,
-  licenseMeta,
-  pregWeekMeta,
-  sleepDebtMeta,
   pdfToImageMeta,
   visitingCardGeneratorMeta,
 ];

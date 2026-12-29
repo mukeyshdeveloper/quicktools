@@ -23,24 +23,39 @@ export const meta: ToolMeta = {
     'An age calculator computes the exact time elapsed between a date of birth and another date, expressed in years, months, and days.',
   faqs: [
     {
-      question: 'How accurate is this age calculator?',
+      question: "How accurate is this age calculator?",
       answer:
-        'It calculates exact calendar age using full years, months, and days. It is accurate for everyday, legal, and administrative purposes.',
+        "It counts exact calendar years, months, and days between the date of birth and the date you choose, including leap years. That makes it accurate for forms, admissions, and eligibility checks.",
     },
     {
-      question: 'Can I calculate age on a future or past date?',
+      question: "Can I calculate age on a past or future date?",
       answer:
-        'Yes. Change the "Calculate As Of" date to any valid date. The tool will correctly compute age as of that specific day.',
+        "Yes. Change the 'calculate as of' date to any date \u2014 a school cutoff, a policy start date, or a future birthday \u2014 and the age shown is the age on that exact day.",
     },
     {
-      question: 'Does it account for leap years?',
+      question: "How is age in years, months, and days worked out?",
       answer:
-        'Yes. The calculation uses precise day counts and handles leap years correctly when computing total days and next birthday.',
+        "Completed years are counted first, then whole months since the last birthday, then the remaining days. For example, someone born on 15 March 1990 was 36 years, 9 months, and 14 days old on 29 December 2026.",
     },
     {
-      question: 'Is my birthdate data secure?',
+      question: "Does it account for leap years?",
       answer:
-        'Yes. All calculations are performed entirely locally within your browser. No personal birthdate or tracking data is uploaded, stored, or processed on external servers.',
+        "Yes. The calculator counts real calendar days, so 29 February is included in leap years and total-days figures stay exact over long periods.",
+    },
+    {
+      question: "What if I was born on 29 February?",
+      answer:
+        "In non-leap years there is no 29 February, so most legal systems treat 1 March as the birthday for age purposes. The countdown to your next birthday follows the calendar.",
+    },
+    {
+      question: "How many days old am I?",
+      answer:
+        "The result includes your total days lived. As a reference, 10,000 days old falls about 27 years and 4 to 5 months after your birth date.",
+    },
+    {
+      question: "Is my date of birth kept private?",
+      answer:
+        "Yes. All calculations run locally in your browser. Your birth date is never uploaded, stored, or shared.",
     },
   ],
 };

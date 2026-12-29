@@ -64,8 +64,6 @@ export default function SqlFormatterMinifierPage() {
             <h2>Related Developer Tools</h2>
             <ul className="list-disc pl-5 mt-2 text-sm text-muted space-y-1">
               <li><Link href="/json-formatter" className="text-brand underline">JSON Formatter</Link></li>
-              <li><Link href="/regex-generator" className="text-brand underline">Regex Generator</Link></li>
-              <li><Link href="/api-response-mock-generator" className="text-brand underline">API Response Mock Generator</Link></li>
             </ul>
           </div>
         </section>

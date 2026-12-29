@@ -63,9 +63,6 @@ export default function PomodoroTimerPage() {
           <div className="pt-4 border-t border-border">
             <h2>Related Productivity Tools</h2>
             <ul className="list-disc pl-5 mt-2 text-sm text-muted space-y-1">
-              <li><Link href="/decision-maker" className="text-brand underline">Decision Maker</Link></li>
-              <li><Link href="/habit-tracker" className="text-brand underline">Habit Tracker</Link></li>
-              <li><Link href="/meeting-cost-calculator" className="text-brand underline">Meeting Cost Calculator</Link></li>
               <li><Link href="/daily-water-intake-calculator" className="text-brand underline">Daily Water Intake Calculator</Link></li>
             </ul>
           </div>

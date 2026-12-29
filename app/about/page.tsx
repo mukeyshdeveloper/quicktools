@@ -17,7 +17,7 @@ export default function AboutPage() {
         
         <div className="prose-section space-y-6 text-muted leading-relaxed">
           <p className="text-lg text-text font-medium">
-            QuickUtils is a collection of 83 free, fast, and secure web tools designed to make your daily tasks easier.
+            QuickUtils is a collection of 63 free, fast, and secure web tools designed to make your daily tasks easier.
           </p>
 
           <h2 className="text-xl font-bold text-text mt-8 mb-4">Our Mission</h2>

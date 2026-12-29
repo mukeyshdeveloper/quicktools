@@ -23,7 +23,6 @@ const generatorTools = [
   { href: '/favicon-generator', name: 'Favicon Generator', desc: 'Convert images to multi-size .ico favicons for websites.' },
   { href: '/meta-tag-generator', name: 'Meta Tag Generator', desc: 'Create SEO meta tags, OpenGraph and Twitter cards with preview.' },
   { href: '/css-generator', name: 'CSS Generator', desc: 'Visually create beautiful box-shadows and CSS gradients.' },
-  { href: '/license-generator', name: 'License Generator', desc: 'Generate MIT, Apache, GPL and other open source licenses.' },
 ];
 
 export default function GeneratorsPage() {

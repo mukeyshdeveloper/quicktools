@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import FAQSection from '@/components/ui/FAQSection';
 import { generateToolSchema } from '@/lib/schema';
 import UnitConverter from '@/tools/unit-converter/UnitConverter';
 import { meta } from '@/tools/unit-converter/meta';
@@ -49,24 +50,62 @@ export default function UnitConverterPage() {
         <section className="prose-section mt-12">
           <h2>How to Use the Unit Converter</h2>
           <p>
-            Choose a category, enter a value, and instantly see conversions across all units in that category. Swap button reverses source/target.
+            Whether you are following a recipe in grams, checking a running pace in miles, or sizing
+            luggage for an airline limit in pounds, unit conversions are easy to get subtly wrong.
+            This free converter covers twelve categories — length, weight, temperature, volume, speed,
+            time, pressure, energy, power, data, angle, and fuel economy — with standard conversion
+            factors, instantly and privately in your browser.
+          </p>
+          <ol className="list-decimal pl-5 space-y-1">
+            <li>Pick a <strong>category</strong>, such as Length or Temperature.</li>
+            <li>Enter your <strong>value</strong> and choose the unit you are converting <strong>from</strong>.</li>
+            <li>Choose the unit to convert <strong>to</strong> — or use the swap button to reverse the direction.</li>
+          </ol>
+
+          <h2>Everyday Conversions, Worked Out</h2>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>5 km run:</strong> 5 × 0.621 = about <strong>3.11 miles</strong> — handy when a race is advertised in kilometres but your watch is set to miles.</li>
+            <li><strong>80 kg body weight:</strong> 80 × 2.205 = about <strong>176 lb</strong>.</li>
+            <li><strong>Oven at 200 °C:</strong> (200 × 9/5) + 32 = <strong>392 °F</strong>, so set a Fahrenheit oven to 400 °F.</li>
+            <li><strong>10 US gallons of fuel:</strong> 10 × 3.785 = about <strong>37.9 litres</strong>.</li>
+            <li><strong>Height 175 cm:</strong> 175 ÷ 2.54 = 68.9 inches, i.e. about <strong>5 ft 9 in</strong>.</li>
+          </ul>
+
+          <h2>Why Temperature Is Different</h2>
+          <p>
+            Most conversions are a single multiplication: miles to kilometres, pounds to kilograms,
+            litres to gallons. Temperature is the exception because the scales start at different
+            zero points. Celsius to Fahrenheit needs both a scale factor and an offset —
+            <strong> °F = (°C × 9/5) + 32</strong> — and Kelvin adds another offset, <strong>K = °C + 273.15</strong>.
+            That is also why a <em>difference</em> of 10 °C is a difference of 18 °F, even though 10 °C itself
+            equals 50 °F. This converter applies the full formulas, so both cases come out right.
+          </p>
+          <p>
+            A few units deserve a note. Data sizes use the decimal convention most storage makers use
+            (1 GB = 1,000 MB), which is why a &ldquo;500 GB&rdquo; drive shows up as about 465 GiB in some
+            operating systems. Fuel economy flips depending on direction: miles per gallon and litres
+            per 100 km move in opposite directions, so higher is better for one and lower is better
+            for the other. And for time, months and years use common reference lengths, since calendar
+            months are not all the same size.
           </p>
 
-          <h2>Frequently Asked Questions</h2>
-          <h3>Which units can I convert?</h3>
+          <h2>Metric and Imperial at a Glance</h2>
           <p>
-            Distance, mass, temperature, volume, speed, time, pressure, energy, power, data, angles, and fuel economy.
+            Most of the world measures in metric — metres, kilograms, litres, Celsius — while the
+            United States still uses imperial units for everyday life, and the UK mixes both (miles on
+            road signs, kilograms in shops, stone for body weight). Aviation and shipping add their
+            own standards, like nautical miles and knots. Whichever side you start from, the safest
+            habit is to convert once, at the end, and keep the original figure alongside — rounding at
+            every step is how small errors grow into wrong answers.
           </p>
-          <h3>Are the conversions exact?</h3>
-          <p>
-            Standard factors are used. Some practical units (months, fuel economy, etc.) use common reference values.
-          </p>
+
+          <FAQSection faqs={meta.faqs} />
 
           <h2>Related Tools</h2>
           <ul className="list-disc pl-5">
-            <li><Link href="/bmi-calculator">BMI Calculator</Link></li>
-            <li><Link href="/age-calculator">Age Calculator</Link></li>
+            <li><Link href="/bmi-calculator">BMI Calculator</Link> — works in metric and imperial</li>
             <li><Link href="/percentage-calculator">Percentage Calculator</Link></li>
+            <li><Link href="/age-calculator">Age Calculator</Link></li>
           </ul>
         </section>
       </>

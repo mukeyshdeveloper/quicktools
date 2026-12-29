@@ -57,7 +57,6 @@ export default function ImageWatermarkPage() {
           <div className="pt-4 border-t border-border">
             <h2>Related Image Tools</h2>
             <ul className="list-disc pl-5 mt-2 text-sm text-muted space-y-1">
-              <li><Link href="/mockup-generator" className="text-brand underline">Mockup Generator</Link></li>
               <li><Link href="/bulk-image-resizer" className="text-brand underline">Bulk Image Resizer</Link></li>
               <li><Link href="/image-compressor" className="text-brand underline">Image Compressor</Link></li>
               <li><Link href="/images-to-pdf" className="text-brand underline">Images to PDF Generator</Link></li>

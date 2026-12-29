@@ -90,7 +90,6 @@ export default function HomeLoanEligibilityCalculatorPage() {
           <h2 className="text-2xl font-bold text-text tracking-tight mt-10">Related Tools</h2>
           <ul className="list-disc pl-5 space-y-1">
             <li><a href="/emi-calculator" className="text-blue-600 hover:underline">EMI Calculator</a> — Calculate EMI for a known loan amount</li>
-            <li><a href="/tax-regime-comparator" className="text-blue-600 hover:underline">Tax Regime Comparator</a> — Plan your finances better</li>
           </ul>
         </div>
       </div>

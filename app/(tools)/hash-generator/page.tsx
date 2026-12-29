@@ -59,7 +59,6 @@ export default function HashGeneratorPage() {
           <div className="pt-8 mt-12 border-t border-border">
             <h2>Related Developer Tools</h2>
             <ul className="list-disc pl-5 mt-2 text-sm text-muted space-y-1">
-              <li><Link href="/jwt-encoder" className="text-brand underline">JWT Encoder</Link></li>
               <li><Link href="/color-contrast-checker" className="text-brand underline">Color Contrast Checker</Link></li>
             </ul>
           </div>

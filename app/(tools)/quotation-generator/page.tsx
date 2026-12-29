@@ -59,7 +59,6 @@ export default function QuotationGeneratorPage() {
             <ul className="list-disc pl-5 mt-2 text-sm text-muted space-y-1">
               <li><Link href="/invoice-generator" className="text-brand underline">Invoice Generator</Link></li>
               <li><Link href="/profit-margin-calculator" className="text-brand underline">Profit Margin Calculator</Link></li>
-              <li><Link href="/lead-tracker" className="text-brand underline">Lead Tracker</Link></li>
             </ul>
           </div>
         </section>

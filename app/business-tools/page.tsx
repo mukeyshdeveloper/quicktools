@@ -22,14 +22,7 @@ const businessTools = [
   { href: '/salary-slip-generator', name: 'Salary Slip Generator', desc: 'Create formatted salary slips / payslips for employees and contractors.' },
   { href: '/break-even-calculator', name: 'Break-Even Analysis', desc: 'Calculate units and revenue needed to cover costs and hit profit targets.' },
   { href: '/profit-margin-calculator', name: 'Profit Margin & Markup', desc: 'Advanced margin vs markup calculations and reverse pricing.' },
-  { href: '/lead-tracker', name: 'Simple CRM / Lead Tracker', desc: 'Track leads through stages with values, notes and pipeline totals (local only).' },
-  { href: '/invoice-number-generator', name: 'Invoice Number Tracker', desc: 'Generate and remember sequential invoice/quote numbers with history.' },
-  { href: '/license-generator', name: 'License Generator', desc: 'Generate MIT, Apache, GPL and other standard open source licenses.' },
-  { href: '/indian-numbering-converter', name: 'Indian Numbering Converter', desc: 'Convert between Lakh/Crore and Million/Billion systems.' },
-  { href: '/trip-planner', name: 'Advanced Trip Planner', desc: 'Itinerary + expenses + smart group bill splitter with share links.' },
   { href: '/bill-splitter', name: 'Advanced Bill Splitter', desc: 'Itemized splits, taxes, tips, custom shares & optimal settlements for any group.' },
-  { href: '/meeting-cost-calculator', name: 'Meeting Cost Calculator', desc: 'Calculate the real salary cost of team meetings with projections.' },
-  { href: '/decision-maker', name: 'Decision Maker', desc: 'Make fair random or weighted decisions for choices, raffles and votes.' },
   { href: '/utm-builder', name: 'UTM Link Builder', desc: 'Create trackable campaign URLs with UTM parameters for Google Analytics.' },
 ];
 

@@ -96,7 +96,6 @@ export default function ImagesToPdfPage() {
               <li><Link href="/bulk-image-resizer" className="text-brand underline">Bulk Image Resizer</Link></li>
               <li><Link href="/image-watermark" className="text-brand underline">Image Watermark Tool</Link></li>
               <li><Link href="/image-converter" className="text-brand underline">Image Format Converter</Link></li>
-              <li><Link href="/mockup-generator" className="text-brand underline">Mockup Generator</Link></li>
             </ul>
           </div>
         </section>
